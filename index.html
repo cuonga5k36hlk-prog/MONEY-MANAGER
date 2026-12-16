@@ -50,7 +50,6 @@
       margin: 0 auto;
     }
 
-    /* Chế độ ẩn số dư (Privacy Mode) */
     body.privacy-on .sensitive-input {
       filter: blur(6px);
       transition: filter 0.2s;
@@ -59,7 +58,6 @@
       filter: none;
     }
 
-    /* Topbar */
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -162,7 +160,6 @@
 
     .sync-drawer.open { display: block; }
 
-    /* Navigation Tabs (Desktop: Topbar | Mobile: Bottom App Bar) */
     .nav-tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -197,7 +194,6 @@
     .tab-view { display: none; }
     .tab-view.active { display: block; }
 
-    /* KPI Grid */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -239,7 +235,6 @@
     .c-amber { color: var(--amber); }
     .c-blue { color: var(--blue); }
 
-    /* Grids & Panels */
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr;
@@ -275,7 +270,6 @@
       font-weight: 700;
     }
 
-    /* Gold Ticker Cards */
     .gold-ticker-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
@@ -303,7 +297,6 @@
       margin-top: 2px;
     }
 
-    /* Quick Add Chips */
     .quick-bar {
       display: flex;
       flex-wrap: wrap;
@@ -332,7 +325,6 @@
       transform: scale(0.95);
     }
 
-    /* Forms & Smart Money Input */
     input[type="text"],
     input[type="number"],
     input[type="date"],
@@ -378,7 +370,6 @@
       margin-bottom: 12px;
     }
 
-    /* Tables */
     .table-wrap { overflow-x: auto; }
 
     table {
@@ -444,7 +435,6 @@
 
     .icon-del:hover { color: var(--red); }
 
-    /* Charts */
     .chart-box {
       display: flex;
       flex-direction: column;
@@ -505,7 +495,6 @@
       transition: width 0.3s ease;
     }
 
-    /* Floating Action Button (+) */
     .fab-btn {
       position: fixed;
       right: 20px;
@@ -530,7 +519,6 @@
     .fab-btn:hover { transform: scale(1.07); }
     .fab-btn:active { transform: scale(0.94); }
 
-    /* Modal / Bottom Sheet cho Ghi Nhanh & Tùy Chỉnh */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -667,7 +655,6 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* ==================== TỐI ƯU ĐIỆN THOẠI (MOBILE) ==================== */
     @media (max-width: 767px) {
       body {
         padding: 12px 10px calc(92px + env(safe-area-inset-bottom));
@@ -685,7 +672,6 @@
       .kpi-val { font-size: 1.05rem; }
       .kpi-sub { font-size: 0.69rem; }
 
-      /* Thanh điều hướng cố định dưới đáy như App Native */
       .nav-tabs {
         position: fixed;
         left: 0;
@@ -734,13 +720,12 @@
 </head>
 <body>
   <div class="app-container">
-    <!-- Topbar -->
     <header class="topbar">
       <div class="brand">
         <h1>QUẢN LÝ TÀI SẢN & DÒNG TIỀN</h1>
         <div class="sync-status">
           <span class="status-dot" id="syncDot"></span>
-          <span id="syncText">Chế độ lưu cục bộ</span>
+          <span id="syncText">Đang kết nối Google Sheet...</span>
         </div>
       </div>
       <div class="toolbar">
@@ -753,13 +738,12 @@
       </div>
     </header>
 
-    <!-- Ngăn cài đặt Google Sheet & Sao lưu -->
     <section class="sync-drawer" id="syncDrawer">
       <div style="font-size:0.85rem; font-weight:700; margin-bottom:6px; color:#93c5fd;">
         Kết nối Google Sheet & Tiện ích dữ liệu
       </div>
       <p style="font-size:0.76rem; color:var(--text-muted); margin-bottom:8px;">
-        Dán đường link <code>.../exec</code> (quyền: <strong>Bất kỳ ai</strong>) để đồng bộ 2 chiều giữa điện thoại và máy tính.
+        Đã cài sẵn link mặc định. Bạn có thể đổi sang link <code>.../exec</code> khác tại đây nếu cần.
       </p>
       <div style="display:grid; grid-template-columns:1fr auto; gap:8px; margin-bottom:10px;">
         <input type="text" id="sheetUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
@@ -775,7 +759,6 @@
       </div>
     </section>
 
-    <!-- Navigation (Top on PC, Bottom App Bar on Phone) -->
     <nav class="nav-tabs">
       <button class="nav-btn active" onclick="switchView('overview', this)">
         <span class="nav-icon">📊</span><span>Tổng Quan</span>
@@ -791,7 +774,7 @@
       </button>
     </nav>
 
-    <!-- ==================== TAB 1: TỔNG QUAN ==================== -->
+    <!-- TAB 1: TỔNG QUAN -->
     <section id="view-overview" class="tab-view active">
       <div class="kpi-grid">
         <div class="kpi-card">
@@ -816,7 +799,6 @@
         </div>
       </div>
 
-      <!-- Ghi Chi Tiêu Nhanh 1 Chạm (Tùy chỉnh được) -->
       <div class="panel">
         <div class="panel-head">
           <span class="panel-title">⚡ Ghi Chi Tiêu Nhanh 1 Chạm</span>
@@ -828,7 +810,6 @@
         <div class="quick-bar" id="quickChipsContainer"></div>
       </div>
 
-      <!-- Biểu đồ -->
       <div class="grid-2">
         <div class="panel">
           <div class="panel-head">
@@ -851,7 +832,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: TÀI SẢN & VÀNG ==================== -->
+    <!-- TAB 2: TÀI SẢN & VÀNG -->
     <section id="view-assets" class="tab-view">
       <div class="panel">
         <div class="panel-head">
@@ -914,7 +895,6 @@
         </div>
       </div>
 
-      <!-- Cấu hình Runway & Thêm ví -->
       <div class="panel">
         <div class="panel-head">
           <span class="panel-title">+ Thêm Ví / Tài Khoản / Nợ</span>
@@ -1003,7 +983,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: SỔ THU - CHI ==================== -->
+    <!-- TAB 3: SỔ THU - CHI -->
     <section id="view-ledger" class="tab-view">
       <div class="panel">
         <div class="panel-head">
@@ -1066,7 +1046,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4: HŨ & ĐỊNH KỲ ==================== -->
+    <!-- TAB 4: HŨ & ĐỊNH KỲ -->
     <section id="view-budgets" class="tab-view">
       <div class="panel">
         <div class="panel-head">
@@ -1140,7 +1120,7 @@
   <!-- Nút (+) nổi ghi giao dịch 3 giây -->
   <button class="fab-btn" onclick="openQuickTxModal()" title="Ghi giao dịch nhanh">+</button>
 
-  <!-- Modal Ghi Giao Dịch Nhanh (Mobile Bottom Sheet) -->
+  <!-- Modal Ghi Giao Dịch Nhanh -->
   <div class="modal-backdrop" id="quickTxModal" onclick="if(event.target===this) closeQuickTxModal()">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -1221,8 +1201,7 @@
   <div class="toast" id="toastBox">Đã lưu</div>
 
   <script>
-    // Dán link /exec của bạn vào giữa dấu ngoặc kép bên dưới nếu muốn mở trên máy mới/điện thoại tự đồng bộ luôn:
-    const DEFAULT_SHEET_URL = "";
+    const DEFAULT_SHEET_URL = "https://script.google.com/macros/s/AKfycbzzPDPyslMBSq7y5OcX8Or__PdM-Hqo8jgP5IaaGm0kkHccgQpCsTIyYf6wziYgM2LHwA/exec";
 
     const CHART_COLORS = ["#10b981", "#f59e0b", "#3b82f6", "#8b5cf6", "#ec4899", "#06b6d4", "#eab308"];
 
@@ -1292,7 +1271,6 @@
     let modalTxType = "expense";
     let modalSelectedCat = state.categories[0] || "Ăn uống";
 
-    // ==================== TIỆN ÍCH ĐỊNH DẠNG TIỀN & ẨN SỐ ====================
     function parseMoney(val) {
       const clean = String(val || "").replace(/\D/g, "");
       return clean ? Number(clean) : 0;
@@ -1366,7 +1344,6 @@
       refreshAll();
     }
 
-    // ==================== ĐỒNG BỘ GOOGLE SHEET ====================
     function setSyncUI(status, text) {
       const dot = document.getElementById("syncDot");
       const label = document.getElementById("syncText");
@@ -1386,14 +1363,10 @@
         alert("Link Apps Script hợp lệ phải kết thúc bằng '/exec'. Hãy kiểm tra lại!");
         return;
       }
-      sheetApiUrl = url;
-      localStorage.setItem("assetGoldSheetUrl", url);
+      sheetApiUrl = url || DEFAULT_SHEET_URL;
+      localStorage.setItem("assetGoldSheetUrl", sheetApiUrl);
       document.getElementById("syncDrawer").classList.remove("open");
-      if (url) {
-        pushToSheet();
-      } else {
-        setSyncUI("", "Chế độ lưu cục bộ");
-      }
+      pushToSheet();
     }
 
     function getEffectiveBaseline() {
@@ -1493,7 +1466,6 @@
       refreshAll();
     }
 
-    // ==================== TÍNH TOÁN KPI & HIỂN THỊ ====================
     function updateKPIsOnly() {
       const liquidSum = state.accounts.filter(a => a.group === "liquid").reduce((s, a) => s + Number(a.balance || 0), 0);
       const investSum = state.accounts.filter(a => a.group === "invest").reduce((s, a) => s + Number(a.balance || 0), 0);
@@ -1579,7 +1551,6 @@
       renderBudgetsTab(monthTxs);
     }
 
-    // ==================== MODAL GHI NHANH (+) ====================
     function openQuickTxModal() {
       populateSelects();
       setModalTxType("expense");
@@ -1643,7 +1614,6 @@
       if (ok) closeQuickTxModal();
     }
 
-    // ==================== TÙY CHỈNH NÚT GHI NHANH 1 CHẠM ====================
     function openPresetsModal() {
       renderPresetsEditor();
       document.getElementById("newPresetCat").innerHTML =
@@ -1710,7 +1680,6 @@
       recordTransaction("expense", getTodayStr(), preset.amount, wallet.id, "", preset.category, preset.label + " (1 chạm)");
     }
 
-    // ==================== VÀNG & QUY ĐỔI ====================
     function renderGoldSection() {
       const r = state.goldRates || SAMPLE_DATA.goldRates;
       document.getElementById("rateSjcBuy").textContent = fmt(r.sjcBuy, true);
@@ -1807,7 +1776,6 @@
       refreshAll();
     }
 
-    // ==================== BIỂU ĐỒ ====================
     function renderAssetPieChart(totalGoldCash) {
       const canvas = document.getElementById("assetPieCanvas");
       const ctx = canvas.getContext("2d");
@@ -1893,7 +1861,6 @@
       }).join("");
     }
 
-    // ==================== VÍ & TÀI KHOẢN ====================
     function toggleAutoRunway(checked) {
       state.autoRunwayFromBudgets = checked;
       updateKPIsOnly();
@@ -1957,7 +1924,6 @@
       refreshAll();
     }
 
-    // ==================== SỔ THU - CHI ====================
     function populateSelects() {
       const walletOptions = state.accounts.map(a =>
         `<option value="${a.id}">${esc(a.name)} (${fmt(a.balance)})</option>`
@@ -2153,7 +2119,6 @@
       }).join("");
     }
 
-    // ==================== HŨ NGÂN SÁCH & ĐỊNH KỲ ====================
     function renderBudgetsTab(monthTxs) {
       const container = document.getElementById("budgetJarsContainer");
       const expenseCats = state.categories.filter(c => !c.toLowerCase().includes("lương"));
@@ -2275,7 +2240,6 @@
       refreshAll();
     }
 
-    // ==================== SAO LƯU & BẢNG TRẮNG ====================
     function clearBlank() {
       if (!confirm("Xóa toàn bộ số liệu hiện tại để nhập bảng trắng?")) return;
       state = {
@@ -2355,7 +2319,6 @@
       URL.revokeObjectURL(url);
     }
 
-    // Khởi động
     refreshAll();
     if (sheetApiUrl) {
       pullFromSheet(true);
