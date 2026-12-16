@@ -725,12 +725,12 @@
         <h1>QUẢN LÝ TÀI SẢN & DÒNG TIỀN</h1>
         <div class="sync-status">
           <span class="status-dot" id="syncDot"></span>
-          <span id="syncText">Đang kết nối Google Sheet...</span>
+          <span id="syncText">Đang tải dữ liệu từ Google Sheet...</span>
         </div>
       </div>
       <div class="toolbar">
         <button class="btn" id="privacyBtn" onclick="togglePrivacy()">👁️ Ẩn số</button>
-        <button class="btn btn-gold" onclick="pullFromSheet()">🔄 Cập nhật</button>
+        <button class="btn btn-gold" onclick="pullFromSheet(false)">🔄 Cập nhật</button>
         <button class="btn" onclick="toggleSyncDrawer()">☁️ Sheet</button>
         <button class="btn desktop-only btn-danger" onclick="clearBlank()">Bảng trắng</button>
         <button class="btn desktop-only" onclick="exportJSON()">Sao lưu</button>
@@ -743,11 +743,11 @@
         Kết nối Google Sheet & Tiện ích dữ liệu
       </div>
       <p style="font-size:0.76rem; color:var(--text-muted); margin-bottom:8px;">
-        Đã cài sẵn link mặc định. Bạn có thể đổi sang link <code>.../exec</code> khác tại đây nếu cần.
+        Đã cài sẵn link mặc định. Khi bấm Lưu, ứng dụng luôn ưu tiên <strong>tải dữ liệu thật từ Sheet về</strong> để tránh ghi đè nhầm.
       </p>
       <div style="display:grid; grid-template-columns:1fr auto; gap:8px; margin-bottom:10px;">
         <input type="text" id="sheetUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
-        <button class="btn btn-primary" onclick="saveSheetUrl()">Lưu & Đồng bộ</button>
+        <button class="btn btn-primary" onclick="saveSheetUrl()">Lưu & Tải từ Sheet</button>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:6px; padding-top:8px; border-top:1px solid var(--border);">
         <button class="btn" onclick="exportJSON()">💾 Sao lưu (.JSON)</button>
@@ -839,7 +839,7 @@
           <span class="panel-title c-amber">🪙 Giá Vàng & Quy Đổi Tiền Mặt</span>
           <div style="display:flex; align-items:center; gap:8px; font-size:0.76rem;">
             <span style="color:var(--text-muted);" id="goldUpdatedTime">Cập nhật: --</span>
-            <button class="btn btn-gold" style="padding:4px 9px;" onclick="pullFromSheet()">Cập nhật</button>
+            <button class="btn btn-gold" style="padding:4px 9px;" onclick="pullFromSheet(false)">Cập nhật</button>
           </div>
         </div>
 
@@ -1214,7 +1214,7 @@
       return getTodayStr().slice(0, 7);
     }
 
-    const SAMPLE_DATA = {
+    const EMPTY_FALLBACK = {
       autoRunwayFromBudgets: true,
       baselineMonthlyExpense: 6000000,
       defaultQuickWalletId: "w1",
@@ -1226,12 +1226,10 @@
         worldBuy: 11700000,
         updatedAt: "16/12/2026"
       },
-      goldHoldings: [
-        { id: "g1", name: "Vàng tích lũy", type: "Vàng Nhẫn Trơn 9999", chi: 2, cost: 22000000 }
-      ],
+      goldHoldings: [],
       accounts: [
-        { id: "w1", name: "Tài khoản ngân hàng chính", group: "liquid", balance: 18500000 },
-        { id: "w2", name: "Ví tiền mặt", group: "liquid", balance: 2500000 }
+        { id: "w1", name: "Tài khoản ngân hàng chính", group: "liquid", balance: 0 },
+        { id: "w2", name: "Ví tiền mặt", group: "liquid", balance: 0 }
       ],
       categories: [
         "Ăn uống",
@@ -1262,11 +1260,13 @@
       loans: []
     };
 
-    let state = JSON.parse(localStorage.getItem("assetGoldApp_v1")) || JSON.parse(JSON.stringify(SAMPLE_DATA));
+    const cachedRaw = localStorage.getItem("assetGoldApp_v1");
+    let state = cachedRaw ? JSON.parse(cachedRaw) : JSON.parse(JSON.stringify(EMPTY_FALLBACK));
     if (state.autoRunwayFromBudgets === undefined) state.autoRunwayFromBudgets = true;
 
     let sheetApiUrl = localStorage.getItem("assetGoldSheetUrl") || DEFAULT_SHEET_URL;
     let isPrivacyMode = localStorage.getItem("assetGoldPrivacy") === "1";
+    let hasCloudSynced = false; // Khóa chống ghi đè: chỉ cho đẩy lên Sheet sau khi đã tải dữ liệu thật về
     let syncTimer = null;
     let modalTxType = "expense";
     let modalSelectedCat = state.categories[0] || "Ăn uống";
@@ -1366,7 +1366,7 @@
       sheetApiUrl = url || DEFAULT_SHEET_URL;
       localStorage.setItem("assetGoldSheetUrl", sheetApiUrl);
       document.getElementById("syncDrawer").classList.remove("open");
-      pushToSheet();
+      pullFromSheet(false);
     }
 
     function getEffectiveBaseline() {
@@ -1382,6 +1382,10 @@
       getEffectiveBaseline();
       localStorage.setItem("assetGoldApp_v1", JSON.stringify(state));
       if (!sheetApiUrl) return;
+      if (!hasCloudSynced) {
+        setSyncUI("syncing", "Đang chờ tải dữ liệu gốc từ Sheet...");
+        return;
+      }
       if (debounced) {
         clearTimeout(syncTimer);
         setSyncUI("syncing", "Đang đồng bộ Sheet...");
@@ -1392,7 +1396,7 @@
     }
 
     async function pushToSheet() {
-      if (!sheetApiUrl) return;
+      if (!sheetApiUrl || !hasCloudSynced) return;
       setSyncUI("syncing", "Đang lưu lên Google Sheet...");
       try {
         const res = await fetch(sheetApiUrl, {
@@ -1425,7 +1429,7 @@
         }
         return;
       }
-      setSyncUI("syncing", "Đang tải từ Google Sheet...");
+      setSyncUI("syncing", "Đang tải dữ liệu từ Google Sheet...");
       try {
         const res = await fetch(sheetApiUrl, { redirect: "follow" });
         const data = await res.json();
@@ -1434,24 +1438,24 @@
             const keepAuto = data.state.autoRunwayFromBudgets !== undefined ? data.state.autoRunwayFromBudgets : true;
             state = data.state;
             state.autoRunwayFromBudgets = keepAuto;
-          } else if (isInitialLoad) {
-            pushToSheet();
-            return;
           }
           if (data.goldRates) state.goldRates = data.goldRates;
+          hasCloudSynced = true;
           getEffectiveBaseline();
           localStorage.setItem("assetGoldApp_v1", JSON.stringify(state));
           refreshAll();
           setSyncUI("connected", `Đã đồng bộ • Giá vàng: ${fmtShortDate(state.goldRates.updatedAt)}`);
-          if (!isInitialLoad) showToast("Đã cập nhật dữ liệu & giá vàng!");
+          if (!isInitialLoad) showToast("Đã tải dữ liệu mới nhất từ Sheet!");
+        } else {
+          setSyncUI("error", "Lỗi phản hồi từ Google Sheet");
         }
       } catch (e) {
-        setSyncUI("error", "Lỗi kết nối Sheet (Đang dùng bản cục bộ)");
+        setSyncUI("error", "Không kết nối được Sheet — Bấm 🔄 Cập nhật lại");
       }
     }
 
     function getGoldBuyPrice(type) {
-      const r = state.goldRates || SAMPLE_DATA.goldRates;
+      const r = state.goldRates || EMPTY_FALLBACK.goldRates;
       if (type === "Vàng Miếng SJC 9999") return Number(r.sjcBuy) || 13150000;
       if (type === "Vàng Thế Giới Quy Đổi (XAU/VND)") return Number(r.worldBuy) || 11700000;
       return Number(r.ringBuy) || 13100000;
@@ -1681,7 +1685,7 @@
     }
 
     function renderGoldSection() {
-      const r = state.goldRates || SAMPLE_DATA.goldRates;
+      const r = state.goldRates || EMPTY_FALLBACK.goldRates;
       document.getElementById("rateSjcBuy").textContent = fmt(r.sjcBuy, true);
       document.getElementById("rateSjcSell").textContent = fmt(r.sjcSell, true);
       document.getElementById("rateRingBuy").textContent = fmt(r.ringBuy, true);
@@ -2263,6 +2267,7 @@
         recurring: [],
         loans: []
       };
+      hasCloudSynced = true;
       saveAndSync(false);
       refreshAll();
       showToast("Đã chuyển sang bảng trắng");
@@ -2287,6 +2292,7 @@
           const data = JSON.parse(ev.target.result);
           if (data && Array.isArray(data.accounts)) {
             state = data;
+            hasCloudSynced = true;
             saveAndSync(false);
             refreshAll();
             showToast("Đã nạp dữ liệu từ file JSON");
