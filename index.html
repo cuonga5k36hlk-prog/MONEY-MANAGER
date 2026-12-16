@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Quản Lý Tài Sản & Dòng Tiền Cá Nhân</title>
+  <title>Quản Lý Tài Sản, Giá Vàng & Dòng Tiền</title>
   <style>
     :root {
       --bg-base: #090d16;
@@ -21,7 +21,6 @@
       --amber-bg: rgba(245, 158, 11, 0.14);
       --blue: #3b82f6;
       --blue-bg: rgba(59, 130, 246, 0.15);
-      --purple: #8b5cf6;
     }
 
     * {
@@ -32,7 +31,7 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-base);
       color: var(--text-main);
       line-height: 1.45;
@@ -44,7 +43,7 @@
       margin: 0 auto;
     }
 
-    /* Header & Toolbar */
+    /* Topbar & Cloud Sync */
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -53,20 +52,32 @@
       gap: 12px;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .brand h1 {
       font-size: 1.15rem;
       font-weight: 700;
-      letter-spacing: 0.3px;
     }
 
-    .brand p {
-      font-size: 0.78rem;
+    .sync-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 3px;
     }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+
+    .status-dot.connected { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .status-dot.syncing { background: var(--amber); }
 
     .toolbar {
       display: flex;
@@ -98,8 +109,12 @@
       color: #042f2e;
     }
 
-    .btn-primary:hover {
-      background: #34d399;
+    .btn-primary:hover { background: #34d399; }
+
+    .btn-gold {
+      background: var(--amber-bg);
+      border-color: rgba(245, 158, 11, 0.5);
+      color: #fde68a;
     }
 
     .btn-danger {
@@ -107,10 +122,17 @@
       border-color: rgba(239, 68, 68, 0.4);
     }
 
-    .btn-danger:hover {
-      background: var(--red-bg);
-      border-color: var(--red);
+    /* Sheet Config Drawer */
+    .sync-drawer {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--blue);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
     }
+
+    .sync-drawer.open { display: block; }
 
     /* Navigation Tabs */
     .nav-tabs {
@@ -128,32 +150,25 @@
       background: transparent;
       border: none;
       color: var(--text-muted);
-      padding: 9px 8px;
+      padding: 9px 6px;
       border-radius: 8px;
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s;
     }
 
     .nav-btn.active {
       background: var(--bg-elevated);
       color: var(--text-main);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
     }
 
-    .tab-view {
-      display: none;
-    }
-
-    .tab-view.active {
-      display: block;
-    }
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
 
     /* KPI Grid */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
       gap: 12px;
       margin-bottom: 18px;
     }
@@ -174,13 +189,13 @@
     }
 
     .kpi-val {
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
     .kpi-sub {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
       margin-top: 4px;
     }
@@ -198,10 +213,8 @@
       margin-bottom: 16px;
     }
 
-    @media (min-width: 860px) {
-      .grid-2 {
-        grid-template-columns: 1fr 1fr;
-      }
+    @media (min-width: 880px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
     }
 
     .panel {
@@ -228,6 +241,34 @@
       font-weight: 700;
     }
 
+    /* Gold Ticker Cards */
+    .gold-ticker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .gold-rate-card {
+      background: var(--bg-input);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .gold-rate-card h4 {
+      font-size: 0.8rem;
+      color: #fde68a;
+      margin-bottom: 4px;
+    }
+
+    .gold-rate-card .price-line {
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      margin-top: 2px;
+    }
+
     /* Quick Add Bar */
     .quick-bar {
       display: flex;
@@ -245,15 +286,14 @@
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s;
     }
 
     .quick-chip:hover {
       border-color: var(--amber);
-      background: rgba(245, 158, 11, 0.14);
+      background: var(--amber-bg);
     }
 
-    /* Forms & Inputs */
+    /* Forms */
     input[type="text"],
     input[type="number"],
     input[type="date"],
@@ -270,9 +310,7 @@
       outline: none;
     }
 
-    input:focus, select:focus {
-      border-color: var(--blue);
-    }
+    input:focus, select:focus { border-color: var(--blue); }
 
     .form-grid {
       display: grid;
@@ -282,28 +320,26 @@
     }
 
     /* Tables */
-    .table-wrap {
-      overflow-x: auto;
-    }
+    .table-wrap { overflow-x: auto; }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
     }
 
     th {
       text-align: left;
       color: var(--text-muted);
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      padding: 8px 8px;
+      padding: 8px 7px;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
 
     td {
-      padding: 8px 8px;
+      padding: 8px 7px;
       border-bottom: 1px solid rgba(38, 50, 72, 0.6);
       vertical-align: middle;
     }
@@ -311,13 +347,14 @@
     .num {
       text-align: right;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .badge {
       display: inline-block;
       padding: 2px 8px;
       border-radius: 6px;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 600;
     }
 
@@ -345,9 +382,7 @@
       padding: 3px 6px;
     }
 
-    .icon-del:hover {
-      color: var(--red);
-    }
+    .icon-del:hover { color: var(--red); }
 
     /* Charts */
     .chart-box {
@@ -384,9 +419,7 @@
       margin-right: 6px;
     }
 
-    .bar-row {
-      margin-bottom: 10px;
-    }
+    .bar-row { margin-bottom: 10px; }
 
     .bar-meta {
       display: flex;
@@ -409,7 +442,6 @@
       transition: width 0.3s ease;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 18px;
@@ -439,23 +471,40 @@
     <!-- Topbar -->
     <header class="topbar">
       <div class="brand">
-        <h1>QUẢN LÝ TÀI SẢN RÒNG & DÒNG TIỀN</h1>
-        <p>Tự động đồng bộ số dư ví • Đo thời gian trụ vững (Runway) • Lưu cục bộ trên trình duyệt</p>
+        <h1>QUẢN LÝ TÀI SẢN, GIÁ VÀNG & DÒNG TIỀN</h1>
+        <div class="sync-status">
+          <span class="status-dot" id="syncDot"></span>
+          <span id="syncText">Chế độ lưu cục bộ (Chưa gắn link Google Sheet)</span>
+        </div>
       </div>
       <div class="toolbar">
+        <button class="btn btn-gold" onclick="pullFromSheet()">🔄 Cập nhật giá vàng & Tải Sheet</button>
+        <button class="btn" onclick="toggleSyncDrawer()">☁️ Kết nối Google Sheet</button>
         <button class="btn btn-danger" onclick="clearBlank()">Bảng trắng</button>
-        <button class="btn" onclick="loadSample()">Dữ liệu mẫu</button>
         <button class="btn" onclick="exportJSON()">Sao lưu (.JSON)</button>
-        <button class="btn" onclick="document.getElementById('fileIn').click()">Nạp (.JSON)</button>
-        <input type="file" id="fileIn" accept=".json" style="display:none" onchange="importJSON(event)" />
         <button class="btn" onclick="exportCSV()">Xuất Excel (.CSV)</button>
       </div>
     </header>
 
+    <!-- Hộp cấu hình link Google Apps Script -->
+    <section class="sync-drawer" id="syncDrawer">
+      <div style="font-size:0.86rem; font-weight:700; margin-bottom:6px; color:#93c5fd;">
+        Liên kết với Google Apps Script Web App URL
+      </div>
+      <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
+        Dán đường link <code>https://script.google.com/macros/s/.../exec</code> vào ô dưới đây để tự động lưu và đồng bộ dữ liệu + giá vàng theo thời gian thực giữa mọi thiết bị.
+      </p>
+      <div style="display:grid; grid-template-columns:1fr auto auto; gap:8px;">
+        <input type="text" id="sheetUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+        <button class="btn btn-primary" onclick="saveSheetUrl()">Lưu & Đồng bộ ngay</button>
+        <button class="btn" onclick="toggleSyncDrawer()">Đóng</button>
+      </div>
+    </section>
+
     <!-- Navigation -->
     <nav class="nav-tabs">
       <button class="nav-btn active" onclick="switchView('overview', this)">📊 Tổng Quan</button>
-      <button class="nav-btn" onclick="switchView('assets', this)">🏦 Tài Sản & Ví</button>
+      <button class="nav-btn" onclick="switchView('assets', this)">🪙 Tài Sản & Vàng</button>
       <button class="nav-btn" onclick="switchView('ledger', this)">💸 Sổ Thu - Chi</button>
       <button class="nav-btn" onclick="switchView('budgets', this)">🎯 Hũ & Định Kỳ</button>
     </nav>
@@ -469,19 +518,19 @@
           <div class="kpi-sub" id="kpiAssetDebtSub">Tài sản: 0 đ • Nợ: 0 đ</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Thời gian trụ vững (Runway)</div>
-          <div class="kpi-val c-blue" id="kpiRunway">0 tháng</div>
-          <div class="kpi-sub" id="kpiLiquidSub">Tiền thanh khoản: 0 đ</div>
+          <div class="kpi-label">Giá trị Vàng quy đổi tiền</div>
+          <div class="kpi-val c-amber" id="kpiGoldValue">0 đ</div>
+          <div class="kpi-sub" id="kpiGoldSub">0 chỉ • Lãi/lỗ: 0 đ</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Tỷ lệ tích lũy tháng này</div>
-          <div class="kpi-val" id="kpiSavingsRate">0%</div>
-          <div class="kpi-sub" id="kpiMonthFlowSub">Thu: 0 đ • Chi: 0 đ</div>
+          <div class="kpi-label">Thời gian trụ vững (Runway)</div>
+          <div class="kpi-val c-blue" id="kpiRunway">0 tháng</div>
+          <div class="kpi-sub" id="kpiLiquidSub">Tiền mặt + Vàng: 0 đ</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Hạn mức chi an toàn / ngày</div>
-          <div class="kpi-val c-amber" id="kpiSafeDaily">0 đ</div>
-          <div class="kpi-sub" id="kpiBudgetRemainSub">Còn lại trong hũ tháng: 0 đ</div>
+          <div class="kpi-val" id="kpiSafeDaily">0 đ</div>
+          <div class="kpi-sub" id="kpiMonthFlowSub">Thu tháng: 0 đ • Chi: 0 đ</div>
         </div>
       </div>
 
@@ -501,7 +550,7 @@
       <div class="grid-2">
         <div class="panel">
           <div class="panel-head">
-            <span class="panel-title">Cơ Cấu Tài Sản Có</span>
+            <span class="panel-title">Cơ Cấu Tài Sản (Bao Gồm Vàng Quy Đổi)</span>
             <span style="font-size:0.78rem; color:var(--text-muted);" id="totalGrossAssetLabel">0 đ</span>
           </div>
           <div class="chart-box">
@@ -520,25 +569,86 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: TÀI SẢN & VÍ ==================== -->
+    <!-- ==================== TAB 2: TÀI SẢN & VÀNG ==================== -->
     <section id="view-assets" class="tab-view">
+      <!-- Khu vực Bảng Giá Vàng & Quy Đổi Ra Tiền -->
       <div class="panel">
         <div class="panel-head">
-          <span class="panel-title">+ Thêm Tài Khoản / Tài Sản / Khoản Nợ</span>
+          <span class="panel-title c-amber">🪙 Cập Nhật Giá Vàng & Quy Đổi Ra Tiền Mặt (VNĐ)</span>
+          <div style="display:flex; align-items:center; gap:8px; font-size:0.78rem;">
+            <span style="color:var(--text-muted);" id="goldUpdatedTime">Cập nhật: 16/12/2026</span>
+            <button class="btn btn-gold" style="padding:4px 9px;" onclick="pullFromSheet()">Cập nhật giá</button>
+          </div>
+        </div>
+
+        <div class="gold-ticker-grid">
+          <div class="gold-rate-card">
+            <h4>Vàng Miếng SJC 9999 (1 Chỉ)</h4>
+            <div class="price-line"><span>Mua vào:</span><strong class="c-green" id="rateSjcBuy">13.150.000 đ</strong></div>
+            <div class="price-line"><span>Bán ra:</span><strong id="rateSjcSell">13.550.000 đ</strong></div>
+          </div>
+          <div class="gold-rate-card">
+            <h4>Vàng Nhẫn Trơn 9999 (1 Chỉ)</h4>
+            <div class="price-line"><span>Mua vào:</span><strong class="c-green" id="rateRingBuy">13.100.000 đ</strong></div>
+            <div class="price-line"><span>Bán ra:</span><strong id="rateRingSell">13.500.000 đ</strong></div>
+          </div>
+          <div class="gold-rate-card">
+            <h4>Vàng Thế Giới Quy Đổi (1 Chỉ)</h4>
+            <div class="price-line"><span>Quy đổi VNĐ:</span><strong class="c-blue" id="rateWorldBuy">11.700.000 đ</strong></div>
+            <div class="price-line"><span>Nguồn:</span><span style="color:var(--text-muted);">Google Finance XAU/VND</span></div>
+          </div>
+        </div>
+
+        <!-- Thêm khoản vàng nắm giữ -->
+        <div class="form-grid">
+          <input type="text" id="goldName" placeholder="Tên khoản vàng (VD: Nhẫn trơn 9999 tích lũy)" />
+          <select id="goldType">
+            <option value="Vàng Nhẫn Trơn 9999">Vàng Nhẫn Trơn 9999</option>
+            <option value="Vàng Miếng SJC 9999">Vàng Miếng SJC 9999</option>
+            <option value="Vàng Thế Giới Quy Đổi (XAU/VND)">Vàng Thế Giới Quy Đổi (XAU/VND)</option>
+          </select>
+          <input type="number" id="goldChi" placeholder="Số lượng (Chỉ)" step="0.5" min="0" />
+          <input type="number" id="goldCost" placeholder="Tổng vốn mua (VNĐ)" step="100000" min="0" />
+          <button class="btn btn-primary" onclick="addGoldHolding()">+ Thêm vàng</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Khoản vàng nắm giữ</th>
+                <th>Loại vàng</th>
+                <th class="num">Số chỉ</th>
+                <th class="num">Giá mua vào / chỉ</th>
+                <th class="num">Quy đổi tiền mặt</th>
+                <th class="num">Vốn mua</th>
+                <th class="num">Lãi / Lỗ</th>
+                <th style="width:30px;"></th>
+              </tr>
+            </thead>
+            <tbody id="goldTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Khu vực Tài khoản tiền mặt, Tiết kiệm & Nợ -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">+ Thêm Ví Tiền Mặt / Tài Khoản / Khoản Nợ</span>
           <div style="display:flex; align-items:center; gap:8px; font-size:0.8rem;">
-            <span style="color:var(--text-muted);">Chi phí sinh hoạt chuẩn tính Runway (đ/tháng):</span>
-            <input type="number" id="baselineExpenseInput" step="500000" style="width:135px; padding:5px 8px;" oninput="updateBaselineExpense(this.value)" />
+            <span style="color:var(--text-muted);">Chi sinh hoạt chuẩn tính Runway (đ/tháng):</span>
+            <input type="number" id="baselineExpenseInput" step="500000" style="width:130px; padding:5px 8px;" onchange="updateBaselineExpense(this.value)" />
           </div>
         </div>
         <div class="form-grid">
-          <input type="text" id="accName" placeholder="Tên (VD: Vietcombank, Ví mặt, Vàng...)" />
+          <input type="text" id="accName" placeholder="Tên ví / ngân hàng..." />
           <select id="accGroup">
             <option value="liquid">Tiền mặt & Thanh khoản ngay</option>
-            <option value="invest">Tiết kiệm & Đầu tư dài hạn</option>
+            <option value="invest">Tiết kiệm & Đầu tư khác</option>
             <option value="debt">Khoản nợ / Thẻ tín dụng (-)</option>
           </select>
-          <input type="number" id="accBalance" placeholder="Số dư hiện tại (đ)" step="100000" />
-          <button class="btn btn-primary" onclick="addAccount()">+ Thêm vào bảng</button>
+          <input type="number" id="accBalance" placeholder="Số dư (đ)" step="100000" />
+          <button class="btn btn-primary" onclick="addAccount()">+ Thêm ví</button>
         </div>
       </div>
 
@@ -565,7 +675,7 @@
         <div>
           <div class="panel">
             <div class="panel-head">
-              <span class="panel-title c-green">2. Tiết Kiệm & Tài Sản Đầu Tư</span>
+              <span class="panel-title c-green">2. Tiết Kiệm & Đầu Tư Khác</span>
               <strong id="sumInvest">0 đ</strong>
             </div>
             <div class="table-wrap">
@@ -608,9 +718,9 @@
     <section id="view-ledger" class="tab-view">
       <div class="panel">
         <div class="panel-head">
-          <span class="panel-title">Ghi Giao Dịch Mới (Tự Động Cộng/Trừ Ví)</span>
+          <span class="panel-title">Ghi Giao Dịch Mới (Tự Động Cộng/Trừ Ví & Đồng Bộ Sheet)</span>
           <div style="display:flex; gap:6px;">
-            <input type="text" id="newCatName" placeholder="Thêm danh mục mới..." style="width:165px; padding:5px 8px; font-size:0.78rem;" onkeydown="if(event.key==='Enter') addCategory()" />
+            <input type="text" id="newCatName" placeholder="Thêm danh mục..." style="width:155px; padding:5px 8px; font-size:0.78rem;" onkeydown="if(event.key==='Enter') addCategory()" />
             <button class="btn" style="padding:5px 9px;" onclick="addCategory()">+ Danh mục</button>
           </div>
         </div>
@@ -626,7 +736,7 @@
           <select id="txWallet"></select>
           <select id="txToWallet" style="display:none;"></select>
           <select id="txCategory"></select>
-          <input type="text" id="txNote" placeholder="Ghi chú giao dịch..." onkeydown="if(event.key==='Enter') addTransaction()" />
+          <input type="text" id="txNote" placeholder="Ghi chú..." onkeydown="if(event.key==='Enter') addTransaction()" />
           <button class="btn btn-primary" onclick="addTransaction()">Lưu giao dịch</button>
         </div>
       </div>
@@ -664,12 +774,12 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4: HŨ NGÂN SÁCH & ĐỊNH KỲ ==================== -->
+    <!-- ==================== TAB 4: HŨ & ĐỊNH KỲ ==================== -->
     <section id="view-budgets" class="tab-view">
       <div class="panel">
         <div class="panel-head">
-          <span class="panel-title">1. Hũ Ngân Sách Theo Tháng (Cảnh Báo Vượt Mức)</span>
-          <span style="font-size:0.78rem; color:var(--text-muted);">Nhập hạn mức tối đa mỗi tháng cho từng nhóm</span>
+          <span class="panel-title">1. Hũ Ngân Sách Theo Tháng</span>
+          <span style="font-size:0.78rem; color:var(--text-muted);">Nhập hạn mức tối đa mỗi tháng</span>
         </div>
         <div id="budgetJarsContainer"></div>
       </div>
@@ -680,7 +790,7 @@
             <span class="panel-title">2. Chi Phí Cố Định Hàng Tháng</span>
           </div>
           <div class="form-grid">
-            <input type="text" id="recName" placeholder="Tên hóa đơn (VD: Tiền nhà, Mạng...)" />
+            <input type="text" id="recName" placeholder="Tên hóa đơn (VD: Tiền nhà...)" />
             <input type="number" id="recAmount" placeholder="Số tiền (đ)" step="50000" />
             <button class="btn btn-primary" onclick="addRecurring()">+ Thêm</button>
           </div>
@@ -707,7 +817,7 @@
               <option value="lend">Cho mượn (Phải thu)</option>
               <option value="borrow">Đi vay (Phải trả)</option>
             </select>
-            <input type="text" id="loanPerson" placeholder="Tên người / Nội dung" />
+            <input type="text" id="loanPerson" placeholder="Tên người" />
             <input type="number" id="loanAmount" placeholder="Số tiền (đ)" step="100000" />
             <button class="btn btn-primary" onclick="addLoan()">+ Ghi sổ</button>
           </div>
@@ -732,14 +842,11 @@
   <div class="toast" id="toastBox">Đã lưu</div>
 
   <script>
-    const CHART_COLORS = ["#10b981", "#3b82f6", "#f59e0b", "#8b5cf6", "#ec4899", "#06b6d4", "#eab308"];
+    const CHART_COLORS = ["#10b981", "#f59e0b", "#3b82f6", "#8b5cf6", "#ec4899", "#06b6d4", "#eab308"];
 
     function getTodayStr() {
       const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
-      return `${y}-${m}-${day}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
     function getCurrentMonthStr() {
@@ -749,10 +856,22 @@
     const SAMPLE_DATA = {
       baselineMonthlyExpense: 8000000,
       defaultQuickWalletId: "w1",
+      goldRates: {
+        sjcBuy: 13150000,
+        sjcSell: 13550000,
+        ringBuy: 13100000,
+        ringSell: 13500000,
+        worldBuy: 11700000,
+        updatedAt: "16/12/2026"
+      },
+      goldHoldings: [
+        { id: "g1", name: "Nhẫn tròn trơn tích lũy 1", type: "Vàng Nhẫn Trơn 9999", chi: 2, cost: 22000000 },
+        { id: "g2", name: "Vàng miếng SJC dự phòng", type: "Vàng Miếng SJC 9999", chi: 1, cost: 11500000 }
+      ],
       accounts: [
         { id: "w1", name: "Tài khoản ngân hàng chính", group: "liquid", balance: 18500000 },
         { id: "w2", name: "Ví tiền mặt", group: "liquid", balance: 2500000 },
-        { id: "w3", name: "Quỹ dự phòng tiết kiệm", group: "invest", balance: 45000000 },
+        { id: "w3", name: "Quỹ tiết kiệm dự phòng", group: "invest", balance: 45000000 },
         { id: "w4", name: "Dư nợ thẻ tín dụng", group: "debt", balance: 1500000 }
       ],
       categories: [
@@ -777,7 +896,7 @@
         { label: "Cà phê", amount: 30000, category: "Ăn uống" },
         { label: "Ăn trưa", amount: 45000, category: "Ăn uống" },
         { label: "Đổ xăng", amount: 70000, category: "Di chuyển & Xăng xe" },
-        { label: "Đi chợ / Siêu thị", amount: 150000, category: "Ăn uống" }
+        { label: "Đi chợ", amount: 150000, category: "Ăn uống" }
       ],
       transactions: [
         { id: 1, date: getTodayStr(), type: "income", amount: 14000000, walletId: "w1", walletName: "Tài khoản ngân hàng chính", category: "Lương & Thưởng", note: "Lương tháng" },
@@ -785,26 +904,13 @@
         { id: 3, date: getTodayStr(), type: "expense", amount: 450000, walletId: "w2", walletName: "Ví tiền mặt", category: "Ăn uống", note: "Đồ ăn tuần này" }
       ],
       recurring: [
-        { id: 11, name: "Tiền thuê nhà & dịch vụ", amount: 2500000, category: "Nhà cửa & Điện nước" },
-        { id: 12, name: "Internet & Cước điện thoại", amount: 250000, category: "Nhà cửa & Điện nước" }
+        { id: 11, name: "Tiền thuê nhà & dịch vụ", amount: 2500000, category: "Nhà cửa & Điện nước" }
       ],
-      loans: [
-        { id: 21, type: "lend", person: "Bạn mượn tạm", amount: 1000000 }
-      ]
+      loans: []
     };
 
-    let state = JSON.parse(localStorage.getItem("assetCashflowApp_v1")) || JSON.parse(JSON.stringify(SAMPLE_DATA));
-
-    function save() {
-      localStorage.setItem("assetCashflowApp_v1", JSON.stringify(state));
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById("toastBox");
-      t.textContent = msg;
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2000);
-    }
+    let state = JSON.parse(localStorage.getItem("assetGoldApp_v1")) || JSON.parse(JSON.stringify(SAMPLE_DATA));
+    let sheetApiUrl = localStorage.getItem("assetGoldSheetUrl") || "";
 
     function fmt(n) {
       return Math.round(Number(n || 0)).toLocaleString("vi-VN") + " đ";
@@ -818,6 +924,102 @@
         .replace(/>/g, "&gt;");
     }
 
+    function showToast(msg) {
+      const t = document.getElementById("toastBox");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function setSyncUI(status, text) {
+      const dot = document.getElementById("syncDot");
+      const label = document.getElementById("syncText");
+      dot.className = "status-dot " + status;
+      label.textContent = text;
+    }
+
+    function toggleSyncDrawer() {
+      const box = document.getElementById("syncDrawer");
+      box.classList.toggle("open");
+      document.getElementById("sheetUrlInput").value = sheetApiUrl;
+    }
+
+    function saveSheetUrl() {
+      const url = document.getElementById("sheetUrlInput").value.trim();
+      sheetApiUrl = url;
+      localStorage.setItem("assetGoldSheetUrl", url);
+      document.getElementById("syncDrawer").classList.remove("open");
+      if (url) {
+        pushToSheet();
+      } else {
+        setSyncUI("", "Chế độ lưu cục bộ (Chưa gắn link Google Sheet)");
+      }
+    }
+
+    function saveAndSync() {
+      localStorage.setItem("assetGoldApp_v1", JSON.stringify(state));
+      if (sheetApiUrl) {
+        pushToSheet();
+      }
+    }
+
+    async function pushToSheet() {
+      if (!sheetApiUrl) return;
+      setSyncUI("syncing", "Đang đồng bộ lên Google Sheet...");
+      try {
+        const res = await fetch(sheetApiUrl, {
+          method: "POST",
+          body: JSON.stringify({ state })
+        });
+        const data = await res.json();
+        if (data && data.status === "ok") {
+          if (data.goldRates) {
+            state.goldRates = data.goldRates;
+            localStorage.setItem("assetGoldApp_v1", JSON.stringify(state));
+            refreshAll();
+          }
+          setSyncUI("connected", `Đã đồng bộ Google Sheet lúc ${data.syncedAt || "vừa xong"}`);
+        }
+      } catch (e) {
+        setSyncUI("connected", "Đã lưu cục bộ (Tự động đồng bộ lại sau)");
+      }
+    }
+
+    async function pullFromSheet() {
+      if (!sheetApiUrl) {
+        toggleSyncDrawer();
+        showToast("Hãy dán link Apps Script để đồng bộ giá vàng & Sheet");
+        return;
+      }
+      setSyncUI("syncing", "Đang lấy giá vàng mới nhất & dữ liệu từ Sheet...");
+      try {
+        const res = await fetch(sheetApiUrl);
+        const data = await res.json();
+        if (data && data.status === "ok") {
+          if (data.state && Array.isArray(data.state.accounts)) {
+            state = data.state;
+          }
+          if (data.goldRates) {
+            state.goldRates = data.goldRates;
+          }
+          localStorage.setItem("assetGoldApp_v1", JSON.stringify(state));
+          refreshAll();
+          setSyncUI("connected", `Đã cập nhật từ Sheet • Giá vàng: ${state.goldRates.updatedAt}`);
+          showToast("Đã cập nhật giá vàng & dữ liệu mới nhất!");
+        }
+      } catch (e) {
+        setSyncUI("", "Không kết nối được tới Google Sheet");
+        alert("Không thể tải dữ liệu từ link Google Sheet. Hãy kiểm tra lại quyền truy cập 'Anyone' khi Deploy Apps Script.");
+      }
+    }
+
+    function getGoldBuyPrice(type) {
+      const r = state.goldRates || SAMPLE_DATA.goldRates;
+      if (type === "Vàng Miếng SJC 9999") return Number(r.sjcBuy) || 13150000;
+      if (type === "Vàng Thế Giới Quy Đổi (XAU/VND)") return Number(r.worldBuy) || 11700000;
+      return Number(r.ringBuy) || 13100000;
+    }
+
     function switchView(viewName, btn) {
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
@@ -826,26 +1028,38 @@
       refreshAll();
     }
 
-    // ==================== TÍNH TOÁN & TỔNG QUAN ====================
+    // ==================== TÍNH TOÁN TỔNG HỢP ====================
     function refreshAll() {
       const liquidSum = state.accounts.filter(a => a.group === "liquid").reduce((s, a) => s + Number(a.balance || 0), 0);
       const investSum = state.accounts.filter(a => a.group === "invest").reduce((s, a) => s + Number(a.balance || 0), 0);
       const debtSum = state.accounts.filter(a => a.group === "debt").reduce((s, a) => s + Number(a.balance || 0), 0);
-      const grossAssets = liquidSum + investSum;
+
+      // Tính giá trị vàng quy đổi tiền mặt
+      let totalGoldChi = 0;
+      let totalGoldCash = 0;
+      let totalGoldCost = 0;
+      (state.goldHoldings || []).forEach(g => {
+        const chi = Number(g.chi) || 0;
+        const unitPrice = getGoldBuyPrice(g.type);
+        totalGoldChi += chi;
+        totalGoldCash += chi * unitPrice;
+        totalGoldCost += Number(g.cost) || 0;
+      });
+      const goldProfit = totalGoldCash - totalGoldCost;
+
+      const grossAssets = liquidSum + investSum + totalGoldCash;
       const netWorth = grossAssets - debtSum;
 
-      // Runway
+      // Runway tính cả tiền mặt + vàng quy đổi
       const baseline = Math.max(1, Number(state.baselineMonthlyExpense) || 1);
-      const runwayMonths = (liquidSum / baseline).toFixed(1);
+      const runwayMonths = ((liquidSum + totalGoldCash) / baseline).toFixed(1);
 
-      // Dòng tiền tháng hiện tại
+      // Dòng tiền tháng này
       const curMonth = getCurrentMonthStr();
       const monthTxs = state.transactions.filter(t => (t.date || "").startsWith(curMonth));
       const monthIn = monthTxs.filter(t => t.type === "income").reduce((s, t) => s + Number(t.amount || 0), 0);
       const monthOut = monthTxs.filter(t => t.type === "expense").reduce((s, t) => s + Number(t.amount || 0), 0);
-      const savingsRate = monthIn > 0 ? Math.round(((monthIn - monthOut) / monthIn) * 100) : 0;
 
-      // Hạn mức chi an toàn mỗi ngày
       const totalBudget = Object.values(state.budgets || {}).reduce((s, v) => s + Number(v || 0), 0);
       const budgetRemain = Math.max(0, totalBudget - monthOut);
       const now = new Date();
@@ -853,33 +1067,110 @@
       const daysLeft = Math.max(1, daysInMonth - now.getDate() + 1);
       const safeDaily = Math.floor(budgetRemain / daysLeft);
 
-      // Cập nhật KPI
+      // KPIs
       const nwEl = document.getElementById("kpiNetWorth");
       nwEl.textContent = fmt(netWorth);
       nwEl.className = "kpi-val " + (netWorth >= 0 ? "c-green" : "c-red");
-      document.getElementById("kpiAssetDebtSub").textContent = `Tài sản: ${fmt(grossAssets)} • Nợ: ${fmt(debtSum)}`;
+      document.getElementById("kpiAssetDebtSub").textContent = `Tổng tài sản: ${fmt(grossAssets)} • Nợ: ${fmt(debtSum)}`;
+
+      document.getElementById("kpiGoldValue").textContent = fmt(totalGoldCash);
+      document.getElementById("kpiGoldSub").textContent =
+        `${totalGoldChi} chỉ • Lãi/lỗ: ${goldProfit >= 0 ? "+" : ""}${fmt(goldProfit)}`;
 
       document.getElementById("kpiRunway").textContent = `${runwayMonths} tháng`;
-      document.getElementById("kpiLiquidSub").textContent = `Thanh khoản ngay: ${fmt(liquidSum)}`;
-
-      const srEl = document.getElementById("kpiSavingsRate");
-      srEl.textContent = `${savingsRate}%`;
-      srEl.className = "kpi-val " + (savingsRate >= 20 ? "c-green" : savingsRate >= 0 ? "c-amber" : "c-red");
-      document.getElementById("kpiMonthFlowSub").textContent = `Thu: ${fmt(monthIn)} • Chi: ${fmt(monthOut)}`;
+      document.getElementById("kpiLiquidSub").textContent = `Tiền mặt + Vàng: ${fmt(liquidSum + totalGoldCash)}`;
 
       document.getElementById("kpiSafeDaily").textContent = fmt(safeDaily);
-      document.getElementById("kpiBudgetRemainSub").textContent = `Còn ${fmt(budgetRemain)} cho ${daysLeft} ngày cuối tháng`;
+      document.getElementById("kpiMonthFlowSub").textContent = `Thu tháng: ${fmt(monthIn)} • Chi: ${fmt(monthOut)}`;
 
       document.getElementById("totalGrossAssetLabel").textContent = `Tổng tài sản có: ${fmt(grossAssets)}`;
       document.getElementById("currentMonthLabel").textContent = `Tháng ${curMonth}`;
 
       renderQuickChips();
-      renderAssetPieChart();
+      renderAssetPieChart(totalGoldCash);
       renderCategoryBars(monthTxs, monthOut);
+      renderGoldSection();
       renderAssetsTab(liquidSum, investSum, debtSum);
       populateSelects();
       renderLedger();
       renderBudgetsTab(monthTxs);
+    }
+
+    // ==================== VÀNG & QUY ĐỔI ====================
+    function renderGoldSection() {
+      const r = state.goldRates || SAMPLE_DATA.goldRates;
+      document.getElementById("rateSjcBuy").textContent = fmt(r.sjcBuy);
+      document.getElementById("rateSjcSell").textContent = fmt(r.sjcSell);
+      document.getElementById("rateRingBuy").textContent = fmt(r.ringBuy);
+      document.getElementById("rateRingSell").textContent = fmt(r.ringSell);
+      document.getElementById("rateWorldBuy").textContent = fmt(r.worldBuy);
+      document.getElementById("goldUpdatedTime").textContent = `Cập nhật: ${r.updatedAt || "16/12/2026"}`;
+
+      const tbody = document.getElementById("goldTableBody");
+      const list = state.goldHoldings || [];
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--text-muted); padding:16px;">Chưa có khoản vàng nào. Hãy thêm số chỉ vàng nắm giữ ở thanh phía trên!</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(g => {
+        const unitPrice = getGoldBuyPrice(g.type);
+        const cashVal = (Number(g.chi) || 0) * unitPrice;
+        const profit = cashVal - (Number(g.cost) || 0);
+        const pColor = profit >= 0 ? "c-green" : "c-red";
+
+        return `
+          <tr>
+            <td><input type="text" class="inline-edit" value="${esc(g.name)}" onchange="updateGold('${g.id}', 'name', this.value)" /></td>
+            <td>
+              <select class="inline-edit" onchange="updateGold('${g.id}', 'type', this.value)">
+                <option value="Vàng Nhẫn Trơn 9999" ${g.type === "Vàng Nhẫn Trơn 9999" ? "selected" : ""}>Nhẫn Trơn 9999</option>
+                <option value="Vàng Miếng SJC 9999" ${g.type === "Vàng Miếng SJC 9999" ? "selected" : ""}>Vàng Miếng SJC</option>
+                <option value="Vàng Thế Giới Quy Đổi (XAU/VND)" ${g.type === "Vàng Thế Giới Quy Đổi (XAU/VND)" ? "selected" : ""}>Thế Giới XAU/VND</option>
+              </select>
+            </td>
+            <td class="num"><input type="number" class="inline-edit" step="0.5" value="${g.chi}" style="width:70px; text-align:right;" onchange="updateGold('${g.id}', 'chi', this.value)" /></td>
+            <td class="num" style="color:var(--text-muted);">${fmt(unitPrice)}</td>
+            <td class="num c-amber" style="font-weight:700;">${fmt(cashVal)}</td>
+            <td class="num"><input type="number" class="inline-edit" step="100000" value="${g.cost}" style="width:115px; text-align:right;" onchange="updateGold('${g.id}', 'cost', this.value)" /></td>
+            <td class="num ${pColor}" style="font-weight:600;">${profit >= 0 ? "+" : ""}${fmt(profit)}</td>
+            <td><button class="icon-del" onclick="deleteGold('${g.id}')">✕</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function addGoldHolding() {
+      const name = document.getElementById("goldName").value.trim() || "Vàng tích lũy";
+      const type = document.getElementById("goldType").value;
+      const chi = Math.max(0, Number(document.getElementById("goldChi").value) || 0);
+      const cost = Math.max(0, Number(document.getElementById("goldCost").value) || 0);
+      if (chi <= 0) {
+        alert("Vui lòng nhập số chỉ vàng lớn hơn 0!");
+        return;
+      }
+      if (!state.goldHoldings) state.goldHoldings = [];
+      state.goldHoldings.push({ id: "g_" + Date.now(), name, type, chi, cost });
+      document.getElementById("goldName").value = "";
+      document.getElementById("goldChi").value = "";
+      document.getElementById("goldCost").value = "";
+      saveAndSync();
+      refreshAll();
+      showToast("Đã thêm vàng & quy đổi ra tiền");
+    }
+
+    function updateGold(id, field, val) {
+      const g = (state.goldHoldings || []).find(item => item.id === id);
+      if (!g) return;
+      g[field] = (field === "chi" || field === "cost") ? Math.max(0, Number(val) || 0) : val;
+      saveAndSync();
+      refreshAll();
+    }
+
+    function deleteGold(id) {
+      state.goldHoldings = (state.goldHoldings || []).filter(g => g.id !== id);
+      saveAndSync();
+      refreshAll();
     }
 
     // ==================== QUICK ADD 1 CHẠM ====================
@@ -894,24 +1185,15 @@
 
     function setDefaultQuickWallet(id) {
       state.defaultQuickWalletId = id;
-      save();
+      saveAndSync();
     }
 
     function triggerQuickExpense(idx) {
       const preset = state.quickPresets[idx];
-      if (!preset) return;
       const wallet = state.accounts.find(a => a.id === state.defaultQuickWalletId) || state.accounts[0];
-      if (!wallet) {
-        alert("Vui lòng tạo ít nhất 1 ví ở tab Tài Sản & Ví!");
-        return;
-      }
+      if (!preset || !wallet) return;
 
-      if (wallet.group === "debt") {
-        wallet.balance = Number(wallet.balance) + preset.amount;
-      } else {
-        wallet.balance = Number(wallet.balance) - preset.amount;
-      }
-
+      wallet.balance = wallet.group === "debt" ? Number(wallet.balance) + preset.amount : Number(wallet.balance) - preset.amount;
       state.transactions.unshift({
         id: Date.now(),
         date: getTodayStr(),
@@ -923,18 +1205,24 @@
         note: preset.label + " (Ghi nhanh)"
       });
 
-      save();
+      saveAndSync();
       refreshAll();
       showToast(`Đã trừ ${fmt(preset.amount)} từ ${wallet.name}`);
     }
 
     // ==================== BIỂU ĐỒ ====================
-    function renderAssetPieChart() {
+    function renderAssetPieChart(totalGoldCash) {
       const canvas = document.getElementById("assetPieCanvas");
       const ctx = canvas.getContext("2d");
-      const positiveAssets = state.accounts.filter(a => a.group !== "debt" && Number(a.balance) > 0);
-      const total = positiveAssets.reduce((s, a) => s + Number(a.balance), 0);
+      const items = state.accounts
+        .filter(a => a.group !== "debt" && Number(a.balance) > 0)
+        .map(a => ({ name: a.name, value: Number(a.balance) }));
 
+      if (totalGoldCash > 0) {
+        items.push({ name: "Vàng quy đổi", value: totalGoldCash });
+      }
+
+      const total = items.reduce((s, a) => s + a.value, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       const cx = canvas.width / 2;
       const cy = canvas.height / 2;
@@ -946,13 +1234,13 @@
         ctx.strokeStyle = "#263248";
         ctx.lineWidth = 24;
         ctx.stroke();
-        document.getElementById("assetLegend").innerHTML = `<span style="color:var(--text-muted); font-size:0.8rem;">Chưa có dữ liệu tài sản dương</span>`;
+        document.getElementById("assetLegend").innerHTML = `<span style="color:var(--text-muted); font-size:0.8rem;">Chưa có tài sản</span>`;
         return;
       }
 
       let startAngle = -Math.PI / 2;
-      positiveAssets.forEach((acc, i) => {
-        const sliceAngle = (Number(acc.balance) / total) * Math.PI * 2;
+      items.forEach((item, i) => {
+        const sliceAngle = (item.value / total) * Math.PI * 2;
         ctx.beginPath();
         ctx.arc(cx, cy, r, startAngle, startAngle + sliceAngle);
         ctx.strokeStyle = CHART_COLORS[i % CHART_COLORS.length];
@@ -961,20 +1249,19 @@
         startAngle += sliceAngle;
       });
 
-      // Chữ ở tâm biểu đồ Donut
       ctx.fillStyle = "#f8fafc";
-      ctx.font = "bold 13px sans-serif";
+      ctx.font = "bold 12px sans-serif";
       ctx.textAlign = "center";
       ctx.fillText("TỔNG TÀI SẢN", cx, cy - 4);
       ctx.fillStyle = "#10b981";
       ctx.font = "bold 14px sans-serif";
       ctx.fillText((total / 1000000).toFixed(1) + " Tr", cx, cy + 16);
 
-      document.getElementById("assetLegend").innerHTML = positiveAssets.map((acc, i) => {
-        const pct = Math.round((Number(acc.balance) / total) * 100);
+      document.getElementById("assetLegend").innerHTML = items.map((item, i) => {
+        const pct = Math.round((item.value / total) * 100);
         return `
           <div class="legend-item">
-            <span><i class="dot" style="background:${CHART_COLORS[i % CHART_COLORS.length]}"></i>${esc(acc.name)}</span>
+            <span><i class="dot" style="background:${CHART_COLORS[i % CHART_COLORS.length]}"></i>${esc(item.name)}</span>
             <strong>${pct}%</strong>
           </div>
         `;
@@ -1011,7 +1298,7 @@
       }).join("");
     }
 
-    // ==================== TAB 2: TÀI SẢN & VÍ ====================
+    // ==================== TÀI KHOẢN & VÍ ====================
     function renderAssetsTab(liquidSum, investSum, debtSum) {
       document.getElementById("baselineExpenseInput").value = state.baselineMonthlyExpense;
       document.getElementById("sumLiquid").textContent = fmt(liquidSum);
@@ -1027,15 +1314,9 @@
         }
         tbody.innerHTML = items.map(acc => `
           <tr>
-            <td>
-              <input type="text" class="inline-edit" value="${esc(acc.name)}" onchange="updateAccount('${acc.id}', 'name', this.value)" />
-            </td>
-            <td class="num">
-              <input type="number" class="inline-edit" step="100000" value="${acc.balance}" style="text-align:right; width:135px;" onchange="updateAccount('${acc.id}', 'balance', this.value)" />
-            </td>
-            <td>
-              <button class="icon-del" onclick="deleteAccount('${acc.id}')" title="Xóa">✕</button>
-            </td>
+            <td><input type="text" class="inline-edit" value="${esc(acc.name)}" onchange="updateAccount('${acc.id}', 'name', this.value)" /></td>
+            <td class="num"><input type="number" class="inline-edit" step="100000" value="${acc.balance}" style="text-align:right; width:130px;" onchange="updateAccount('${acc.id}', 'balance', this.value)" /></td>
+            <td><button class="icon-del" onclick="deleteAccount('${acc.id}')">✕</button></td>
           </tr>
         `).join("");
       };
@@ -1047,7 +1328,7 @@
 
     function updateBaselineExpense(val) {
       state.baselineMonthlyExpense = Math.max(100000, Number(val) || 100000);
-      save();
+      saveAndSync();
       refreshAll();
     }
 
@@ -1057,36 +1338,30 @@
       const balance = Number(document.getElementById("accBalance").value) || 0;
       if (!name) return;
 
-      state.accounts.push({
-        id: "w_" + Date.now(),
-        name,
-        group,
-        balance
-      });
-
+      state.accounts.push({ id: "w_" + Date.now(), name, group, balance });
       document.getElementById("accName").value = "";
       document.getElementById("accBalance").value = "";
-      save();
+      saveAndSync();
       refreshAll();
-      showToast("Đã thêm tài khoản mới");
+      showToast("Đã thêm ví mới");
     }
 
     function updateAccount(id, field, val) {
       const acc = state.accounts.find(a => a.id === id);
       if (!acc) return;
       acc[field] = field === "balance" ? (Number(val) || 0) : val;
-      save();
+      saveAndSync();
       refreshAll();
     }
 
     function deleteAccount(id) {
-      if (!confirm("Xóa tài khoản/tài sản này?")) return;
+      if (!confirm("Xóa ví/tài khoản này?")) return;
       state.accounts = state.accounts.filter(a => a.id !== id);
-      save();
+      saveAndSync();
       refreshAll();
     }
 
-    // ==================== TAB 3: SỔ THU - CHI ====================
+    // ==================== SỔ THU - CHI ====================
     function populateSelects() {
       const walletOptions = state.accounts.map(a => `<option value="${a.id}">${esc(a.name)} (${fmt(a.balance)})</option>`).join("");
       const quickSel = document.getElementById("quickWalletSelect");
@@ -1128,7 +1403,7 @@
       if (!name) return;
       if (!state.categories.includes(name)) {
         state.categories.push(name);
-        save();
+        saveAndSync();
         refreshAll();
         showToast("Đã thêm danh mục: " + name);
       }
@@ -1155,16 +1430,11 @@
       if (type === "transfer") {
         const dstWallet = state.accounts.find(a => a.id === toWalletId);
         if (!dstWallet || srcWallet.id === dstWallet.id) {
-          alert("Vui lòng chọn 2 ví khác nhau để chuyển tiền!");
+          alert("Chọn 2 ví khác nhau để chuyển tiền!");
           return;
         }
         srcWallet.balance = Number(srcWallet.balance) - amount;
-        if (dstWallet.group === "debt") {
-          dstWallet.balance = Math.max(0, Number(dstWallet.balance) - amount);
-        } else {
-          dstWallet.balance = Number(dstWallet.balance) + amount;
-        }
-
+        dstWallet.balance = dstWallet.group === "debt" ? Math.max(0, Number(dstWallet.balance) - amount) : Number(dstWallet.balance) + amount;
         state.transactions.unshift({
           id: Date.now(),
           date,
@@ -1177,11 +1447,7 @@
           note: note || "Chuyển tiền nội bộ"
         });
       } else if (type === "expense") {
-        if (srcWallet.group === "debt") {
-          srcWallet.balance = Number(srcWallet.balance) + amount;
-        } else {
-          srcWallet.balance = Number(srcWallet.balance) - amount;
-        }
+        srcWallet.balance = srcWallet.group === "debt" ? Number(srcWallet.balance) + amount : Number(srcWallet.balance) - amount;
         state.transactions.unshift({
           id: Date.now(),
           date,
@@ -1193,11 +1459,7 @@
           note
         });
       } else if (type === "income") {
-        if (srcWallet.group === "debt") {
-          srcWallet.balance = Math.max(0, Number(srcWallet.balance) - amount);
-        } else {
-          srcWallet.balance = Number(srcWallet.balance) + amount;
-        }
+        srcWallet.balance = srcWallet.group === "debt" ? Math.max(0, Number(srcWallet.balance) - amount) : Number(srcWallet.balance) + amount;
         state.transactions.unshift({
           id: Date.now(),
           date,
@@ -1212,18 +1474,17 @@
 
       document.getElementById("txAmount").value = "";
       document.getElementById("txNote").value = "";
-      save();
+      saveAndSync();
       refreshAll();
-      showToast("Đã ghi giao dịch & cập nhật số dư ví");
+      showToast("Đã ghi giao dịch & đồng bộ");
     }
 
     function deleteTransaction(id) {
       const idx = state.transactions.findIndex(t => t.id === id);
       if (idx === -1) return;
       const tx = state.transactions[idx];
-
-      // Hoàn tác số dư ví khi xóa giao dịch
       const src = state.accounts.find(a => a.id === tx.walletId);
+
       if (tx.type === "expense" && src) {
         src.balance = src.group === "debt" ? Number(src.balance) - tx.amount : Number(src.balance) + tx.amount;
       } else if (tx.type === "income" && src) {
@@ -1231,15 +1492,13 @@
       } else if (tx.type === "transfer") {
         const dst = state.accounts.find(a => a.id === tx.toWalletId);
         if (src) src.balance = Number(src.balance) + tx.amount;
-        if (dst) {
-          dst.balance = dst.group === "debt" ? Number(dst.balance) + tx.amount : Number(dst.balance) - tx.amount;
-        }
+        if (dst) dst.balance = dst.group === "debt" ? Number(dst.balance) + tx.amount : Number(dst.balance) - tx.amount;
       }
 
       state.transactions.splice(idx, 1);
-      save();
+      saveAndSync();
       refreshAll();
-      showToast("Đã xóa & hoàn lại số dư ví");
+      showToast("Đã xóa & hoàn số dư ví");
     }
 
     function renderLedger() {
@@ -1254,7 +1513,7 @@
       });
 
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:20px;">Không có giao dịch nào khớp bộ lọc.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:20px;">Không có giao dịch nào.</td></tr>`;
         return;
       }
 
@@ -1272,13 +1531,13 @@
             <td>${esc(t.walletName)}</td>
             <td style="color:var(--text-muted);">${esc(t.note)}</td>
             <td class="num ${numColor}" style="font-weight:700;">${sign}${fmt(t.amount)}</td>
-            <td><button class="icon-del" onclick="deleteTransaction(${t.id})" title="Xóa & hoàn ví">✕</button></td>
+            <td><button class="icon-del" onclick="deleteTransaction(${t.id})">✕</button></td>
           </tr>
         `;
       }).join("");
     }
 
-    // ==================== TAB 4: HŨ NGÂN SÁCH & ĐỊNH KỲ ====================
+    // ==================== HŨ & ĐỊNH KỲ ====================
     function renderBudgetsTab(monthTxs) {
       const container = document.getElementById("budgetJarsContainer");
       const expenseCats = state.categories.filter(c => !c.toLowerCase().includes("lương"));
@@ -1307,10 +1566,9 @@
         `;
       }).join("");
 
-      // Chi phí định kỳ
       const recBody = document.getElementById("recurringTableBody");
       recBody.innerHTML = state.recurring.length === 0
-        ? `<tr><td colspan="3" style="text-align:center; color:var(--text-muted); padding:14px;">Chưa có khoản cố định</td></tr>`
+        ? `<tr><td colspan="3" style="text-align:center; color:var(--text-muted); padding:14px;">Trống</td></tr>`
         : state.recurring.map(r => `
           <tr>
             <td>${esc(r.name)}</td>
@@ -1322,10 +1580,9 @@
           </tr>
         `).join("");
 
-      // Sổ vay nợ
       const loanBody = document.getElementById("loanTableBody");
       loanBody.innerHTML = state.loans.length === 0
-        ? `<tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:14px;">Không có khoản vay/mượn</td></tr>`
+        ? `<tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:14px;">Trống</td></tr>`
         : state.loans.map(l => `
           <tr>
             <td>${esc(l.person)}</td>
@@ -1341,7 +1598,7 @@
 
     function updateBudgetLimit(cat, val) {
       state.budgets[cat] = Math.max(0, Number(val) || 0);
-      save();
+      saveAndSync();
       refreshAll();
     }
 
@@ -1349,16 +1606,10 @@
       const name = document.getElementById("recName").value.trim();
       const amount = Math.max(0, Number(document.getElementById("recAmount").value) || 0);
       if (!name || amount <= 0) return;
-
-      state.recurring.push({
-        id: Date.now(),
-        name,
-        amount,
-        category: state.categories[1] || state.categories[0]
-      });
+      state.recurring.push({ id: Date.now(), name, amount, category: state.categories[1] || state.categories[0] });
       document.getElementById("recName").value = "";
       document.getElementById("recAmount").value = "";
-      save();
+      saveAndSync();
       refreshAll();
     }
 
@@ -1378,15 +1629,14 @@
         category: item.category,
         note: item.name + " (Định kỳ)"
       });
-
-      save();
+      saveAndSync();
       refreshAll();
       showToast(`Đã thanh toán ${item.name}`);
     }
 
     function deleteRecurring(id) {
       state.recurring = state.recurring.filter(r => r.id !== id);
-      save();
+      saveAndSync();
       refreshAll();
     }
 
@@ -1395,11 +1645,10 @@
       const person = document.getElementById("loanPerson").value.trim();
       const amount = Math.max(0, Number(document.getElementById("loanAmount").value) || 0);
       if (!person || amount <= 0) return;
-
       state.loans.push({ id: Date.now(), type, person, amount });
       document.getElementById("loanPerson").value = "";
       document.getElementById("loanAmount").value = "";
-      save();
+      saveAndSync();
       refreshAll();
     }
 
@@ -1408,7 +1657,6 @@
       if (idx === -1) return;
       const loan = state.loans[idx];
       const wallet = state.accounts.find(a => a.id === state.defaultQuickWalletId) || state.accounts[0];
-
       if (wallet) {
         const txType = loan.type === "lend" ? "income" : "expense";
         wallet.balance = txType === "income" ? Number(wallet.balance) + loan.amount : Number(wallet.balance) - loan.amount;
@@ -1423,50 +1671,44 @@
           note: (loan.type === "lend" ? "Thu hồi nợ: " : "Trả nợ: ") + loan.person
         });
       }
-
       state.loans.splice(idx, 1);
-      save();
+      saveAndSync();
       refreshAll();
-      showToast("Đã tất toán & cập nhật số dư ví");
+      showToast("Đã tất toán khoản vay/mượn");
     }
 
     function deleteLoan(id) {
       state.loans = state.loans.filter(l => l.id !== id);
-      save();
+      saveAndSync();
       refreshAll();
     }
 
-    // ==================== BẢNG TRẮNG & SAO LƯU ====================
+    // ==================== TIỆN ÍCH ====================
     function clearBlank() {
-      if (!confirm("Xóa toàn bộ số liệu mẫu để nhập từ con số 0?")) return;
+      if (!confirm("Xóa dữ liệu mẫu để bắt đầu nhập bảng trắng?")) return;
       state = {
         baselineMonthlyExpense: 5000000,
         defaultQuickWalletId: "w_main",
+        goldRates: state.goldRates,
+        goldHoldings: [],
         accounts: [
           { id: "w_main", name: "Tài khoản chính", group: "liquid", balance: 0 },
           { id: "w_cash", name: "Ví tiền mặt", group: "liquid", balance: 0 }
         ],
-        categories: ["Ăn uống", "Nhà cửa & Hóa đơn", "Di chuyển", "Học tập", "Mua sắm", "Lương & Thưởng"],
+        categories: ["Ăn uống", "Nhà cửa & Điện nước", "Di chuyển & Xăng xe", "Học tập & Kỹ năng", "Mua sắm & Cá nhân", "Lương & Thưởng"],
         budgets: {},
         quickPresets: [
           { label: "Ăn sáng", amount: 35000, category: "Ăn uống" },
           { label: "Cà phê", amount: 30000, category: "Ăn uống" },
-          { label: "Đổ xăng", amount: 70000, category: "Di chuyển" }
+          { label: "Đổ xăng", amount: 70000, category: "Di chuyển & Xăng xe" }
         ],
         transactions: [],
         recurring: [],
         loans: []
       };
-      save();
+      saveAndSync();
       refreshAll();
       showToast("Đã chuyển sang bảng trắng");
-    }
-
-    function loadSample() {
-      if (!confirm("Nạp lại bộ dữ liệu mẫu?")) return;
-      state = JSON.parse(JSON.stringify(SAMPLE_DATA));
-      save();
-      refreshAll();
     }
 
     function exportJSON() {
@@ -1474,32 +1716,9 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `Tai_San_Dong_Tien_${getTodayStr()}.json`;
+      a.download = `Tai_San_Gia_Vang_${getTodayStr()}.json`;
       a.click();
       URL.revokeObjectURL(url);
-    }
-
-    function importJSON(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        try {
-          const data = JSON.parse(ev.target.result);
-          if (data && Array.isArray(data.accounts) && Array.isArray(data.transactions)) {
-            state = data;
-            save();
-            refreshAll();
-            showToast("Đã khôi phục dữ liệu từ file JSON");
-          } else {
-            alert("File JSON không đúng cấu trúc ứng dụng.");
-          }
-        } catch {
-          alert("Không đọc được file JSON.");
-        }
-      };
-      reader.readAsText(file);
-      e.target.value = "";
     }
 
     function exportCSV() {
@@ -1522,7 +1741,11 @@
       URL.revokeObjectURL(url);
     }
 
+    // Khởi động: nếu đã gắn link Sheet thì tự động kéo giá vàng & dữ liệu mới nhất
     refreshAll();
+    if (sheetApiUrl) {
+      pullFromSheet();
+    }
   </script>
 </body>
 </html>
