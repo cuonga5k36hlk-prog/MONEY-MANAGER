@@ -28,6 +28,7 @@
       --amber-bg: rgba(245, 158, 11, 0.14);
       --blue: #3b82f6;
       --blue-bg: rgba(59, 130, 246, 0.15);
+      --purple: #8b5cf6;
       --radius: 14px;
     }
 
@@ -60,9 +61,7 @@
       filter: none;
     }
 
-    /* Skeleton loading shimmer */
     body.is-loading .skeleton-target {
-      position: relative;
       color: transparent !important;
       background: linear-gradient(90deg, #172033 25%, #23304a 50%, #172033 75%);
       background-size: 200% 100%;
@@ -86,9 +85,7 @@
       border-bottom: 1px solid rgba(34, 48, 74, 0.7);
     }
 
-    .brand {
-      min-width: 0;
-    }
+    .brand { min-width: 0; }
 
     .brand h1 {
       font-size: 1.08rem;
@@ -153,7 +150,6 @@
       border-color: var(--blue);
       background: var(--bg-elevated);
     }
-
     .btn:active { transform: scale(0.96); }
 
     .btn-primary {
@@ -169,6 +165,12 @@
       color: #fde68a;
     }
 
+    .btn-blue {
+      background: var(--blue-bg);
+      border-color: rgba(59, 130, 246, 0.5);
+      color: #93c5fd;
+    }
+
     .btn-privacy-on {
       background: var(--blue-bg);
       border-color: var(--blue);
@@ -181,7 +183,6 @@
     }
     .btn-danger:hover { background: var(--red-bg); border-color: var(--red); }
 
-    /* Drawer */
     .sync-drawer {
       display: none;
       background: var(--bg-card);
@@ -342,6 +343,30 @@
       margin-top: 3px;
     }
 
+    .mom-pill {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+    .mom-good { background: var(--green-bg); color: var(--green); }
+    .mom-bad { background: var(--red-bg); color: #fda4af; }
+    .mom-flat { background: rgba(148, 163, 184, 0.14); color: var(--text-muted); }
+
+    .mom-banner {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
     .c-green { color: var(--green); }
     .c-red { color: var(--red); }
     .c-amber { color: var(--amber); }
@@ -402,12 +427,7 @@
       cursor: pointer;
       transition: all 0.14s ease;
     }
-
-    .quick-chip:hover {
-      border-color: var(--amber);
-      background: var(--amber-bg);
-    }
-
+    .quick-chip:hover { border-color: var(--amber); background: var(--amber-bg); }
     .quick-chip:active { transform: scale(0.94); }
 
     /* SVG Donut Chart */
@@ -419,16 +439,16 @@
 
     .donut-container {
       position: relative;
-      width: 204px;
-      height: 204px;
+      width: 200px;
+      height: 200px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .donut-svg {
-      width: 204px;
-      height: 204px;
+      width: 200px;
+      height: 200px;
       transform: rotate(-90deg);
       overflow: visible;
     }
@@ -439,10 +459,7 @@
       cursor: pointer;
       transition: stroke-width 0.2s ease, opacity 0.2s ease;
     }
-
-    .donut-slice:hover, .donut-slice.active {
-      stroke-width: 26;
-    }
+    .donut-slice:hover, .donut-slice.active { stroke-width: 26; }
 
     .donut-center {
       position: absolute;
@@ -493,13 +510,8 @@
       padding: 6px 9px;
       border-radius: 8px;
       cursor: pointer;
-      transition: border-color 0.15s;
     }
-
-    .legend-item:hover, .legend-item.active {
-      border-color: var(--blue);
-      background: var(--bg-elevated);
-    }
+    .legend-item:hover, .legend-item.active { border-color: var(--blue); background: var(--bg-elevated); }
 
     .dot {
       width: 9px;
@@ -508,6 +520,33 @@
       display: inline-block;
       margin-right: 6px;
       flex-shrink: 0;
+    }
+
+    /* SVG Net Worth Growth Line Chart */
+    .trend-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .trend-svg {
+      width: 100%;
+      min-width: 310px;
+      height: 195px;
+      display: block;
+    }
+
+    .trend-tooltip {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      color: var(--text-muted);
     }
 
     /* Gold Ticker Cards */
@@ -555,7 +594,6 @@
       outline: none;
       transition: border-color 0.15s;
     }
-
     input:focus, select:focus { border-color: var(--blue); }
 
     .money-input-wrap {
@@ -588,12 +626,12 @@
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 8px;
       margin-bottom: 12px;
     }
 
-    /* Tables (Assets / Gold / Recurring / Loans) */
+    /* Tables */
     .table-wrap { overflow-x: auto; }
 
     table {
@@ -642,24 +680,25 @@
       border-color: transparent !important;
       padding: 5px 6px !important;
     }
-
     .inline-edit:hover, .inline-edit:focus {
       background: var(--bg-input) !important;
       border-color: var(--border) !important;
     }
 
-    .icon-del {
+    .icon-btn {
       background: none;
-      border: none;
+      border: 1px solid transparent;
       color: var(--text-muted);
       cursor: pointer;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       padding: 4px 7px;
-      border-radius: 6px;
+      border-radius: 7px;
+      transition: all 0.15s;
     }
-    .icon-del:hover { color: var(--red); background: var(--red-bg); }
+    .icon-btn:hover { background: var(--bg-elevated); color: var(--text-main); border-color: var(--border); }
+    .icon-del:hover { color: var(--red); background: var(--red-bg); border-color: transparent; }
 
-    /* Grouped Transaction Cards (Banking-App Style) */
+    /* Grouped Transaction Cards */
     .ledger-summary-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -687,9 +726,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .tx-day-group {
-      margin-bottom: 14px;
-    }
+    .tx-day-group { margin-bottom: 14px; }
 
     .tx-day-header {
       display: flex;
@@ -700,14 +737,9 @@
       color: var(--text-muted);
       padding: 4px 4px 7px;
       text-transform: uppercase;
-      letter-spacing: 0.3px;
     }
 
-    .tx-card-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
+    .tx-card-list { display: flex; flex-direction: column; gap: 7px; }
 
     .tx-card {
       display: flex;
@@ -721,20 +753,9 @@
       cursor: pointer;
       transition: all 0.14s ease;
     }
+    .tx-card:hover { border-color: var(--blue); background: var(--bg-elevated); }
 
-    .tx-card:hover {
-      border-color: var(--blue);
-      background: var(--bg-elevated);
-    }
-
-    .tx-card:active { transform: scale(0.99); }
-
-    .tx-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .tx-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
 
     .tx-icon-box {
       width: 36px;
@@ -747,9 +768,7 @@
       flex-shrink: 0;
     }
 
-    .tx-info {
-      min-width: 0;
-    }
+    .tx-info { min-width: 0; }
 
     .tx-cat-line {
       font-size: 0.86rem;
@@ -768,10 +787,7 @@
       margin-top: 2px;
     }
 
-    .tx-right {
-      text-align: right;
-      flex-shrink: 0;
-    }
+    .tx-right { text-align: right; flex-shrink: 0; }
 
     .tx-amt {
       font-size: 0.92rem;
@@ -779,19 +795,16 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .tx-edit-hint {
-      font-size: 0.67rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .tx-edit-hint { font-size: 0.67rem; color: var(--text-muted); margin-top: 2px; }
 
-    /* Progress Bars & Expandable Budget Jars */
+    /* Progress Bars, Budget Jars & Sinking Funds */
     .bar-row { margin-bottom: 10px; }
 
     .bar-meta {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
       gap: 6px;
       font-size: 0.8rem;
       margin-bottom: 5px;
@@ -817,10 +830,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       margin-bottom: 9px;
-      transition: border-color 0.15s;
     }
-
-    .jar-card:hover { border-color: rgba(59, 130, 246, 0.5); }
 
     .jar-header {
       display: flex;
@@ -841,7 +851,6 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 2px 0;
     }
 
     .jar-drill {
@@ -859,11 +868,39 @@
       justify-content: space-between;
       font-size: 0.77rem;
       color: var(--text-muted);
-      padding: 3px 4px;
+      padding: 4px 5px;
       border-radius: 6px;
+      cursor: pointer;
+    }
+    .jar-drill-row:hover { background: var(--bg-elevated); }
+
+    /* Sinking Fund Cards */
+    .funds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 10px;
     }
 
-    .jar-drill-row:hover { background: var(--bg-elevated); }
+    .fund-card {
+      background: var(--bg-input);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      border-radius: 13px;
+      padding: 12px 13px;
+    }
+
+    .fund-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .fund-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+    }
 
     /* Floating Action Button (+) */
     .fab-btn {
@@ -886,11 +923,10 @@
       z-index: 70;
       transition: transform 0.15s ease;
     }
-
     .fab-btn:hover { transform: scale(1.07); }
     .fab-btn:active { transform: scale(0.92); }
 
-    /* Modals / Bottom Sheets */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -902,7 +938,6 @@
       z-index: 100;
       padding: 16px;
     }
-
     .modal-backdrop.open { display: flex; }
 
     .modal-sheet {
@@ -929,7 +964,6 @@
       align-items: center;
       margin-bottom: 14px;
     }
-
     .modal-head h3 { font-size: 1rem; font-weight: 700; }
 
     .seg-control {
@@ -942,6 +976,8 @@
       margin-bottom: 12px;
     }
 
+    .seg-control.cols-2 { grid-template-columns: repeat(2, 1fr); }
+
     .seg-btn {
       border: none;
       background: transparent;
@@ -952,13 +988,13 @@
       font-weight: 600;
       cursor: pointer;
     }
-
     .seg-btn.active-exp { background: var(--red-bg); color: #fda4af; }
     .seg-btn.active-inc { background: var(--green-bg); color: var(--green); }
     .seg-btn.active-tr  { background: var(--blue-bg); color: #93c5fd; }
+    .seg-btn.active-gold { background: var(--amber-bg); color: #fde68a; }
 
     .big-amount-input {
-      font-size: 1.45rem !important;
+      font-size: 1.42rem !important;
       font-weight: 800;
       text-align: right;
       padding: 11px 12px !important;
@@ -1000,7 +1036,6 @@
       font-size: 0.78rem;
       cursor: pointer;
     }
-
     .cat-chip.selected {
       background: var(--green-bg);
       border-color: var(--green);
@@ -1008,7 +1043,17 @@
       font-weight: 600;
     }
 
-    /* Toast with Undo Button */
+    .info-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    /* Toast with Undo */
     .toast {
       position: fixed;
       bottom: 88px;
@@ -1030,7 +1075,6 @@
       gap: 10px;
       max-width: 92vw;
     }
-
     .toast.show {
       opacity: 1;
       pointer-events: auto;
@@ -1049,12 +1093,9 @@
       white-space: nowrap;
     }
 
-    /* ==================== MOBILE POLISH ==================== */
+    /* Mobile */
     @media (max-width: 767px) {
-      body {
-        padding: 12px 11px calc(92px + env(safe-area-inset-bottom));
-      }
-
+      body { padding: 12px 11px calc(92px + env(safe-area-inset-bottom)); }
       .brand h1 { font-size: 0.96rem; }
       .desktop-only { display: none !important; }
       .btn-label-mobile-hide { display: none; }
@@ -1067,30 +1108,22 @@
         font-size: 0.95rem;
       }
 
-      .hero-card { padding: 15px 15px; }
-      .hero-val { font-size: 1.65rem; margin-bottom: 10px; }
+      .hero-card { padding: 15px; }
+      .hero-val { font-size: 1.62rem; margin-bottom: 10px; }
       .hero-pill { font-size: 0.72rem; padding: 4px 9px; }
 
-      .sub-kpi-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 7px;
-      }
-
+      .sub-kpi-grid { gap: 7px; }
       .kpi-card { padding: 10px 9px; }
       .kpi-label { font-size: 0.62rem; }
-      .kpi-val { font-size: 0.95rem; }
+      .kpi-val { font-size: 0.94rem; }
       .kpi-sub { font-size: 0.65rem; }
 
       .nav-tabs {
         position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
+        left: 0; right: 0; bottom: 0;
         margin: 0;
         border-radius: 0;
-        border-left: none;
-        border-right: none;
-        border-bottom: none;
+        border-left: none; border-right: none; border-bottom: none;
         border-top: 1px solid var(--border);
         background: rgba(16, 23, 38, 0.96);
         backdrop-filter: blur(12px);
@@ -1104,7 +1137,6 @@
         font-size: 0.68rem;
         padding: 6px 2px;
       }
-
       .nav-icon { font-size: 1.15rem; }
 
       .fab-btn {
@@ -1114,11 +1146,7 @@
         height: 54px;
       }
 
-      .modal-backdrop {
-        align-items: flex-end;
-        padding: 0;
-      }
-
+      .modal-backdrop { align-items: flex-end; padding: 0; }
       .modal-sheet {
         border-radius: 22px 22px 0 0;
         max-width: 100%;
@@ -1129,7 +1157,7 @@
 </head>
 <body>
   <div class="app-container">
-    <!-- Topbar tối giản -->
+    <!-- Topbar -->
     <header class="topbar">
       <div class="brand">
         <h1>TÀI SẢN & DÒNG TIỀN</h1>
@@ -1153,13 +1181,13 @@
       </div>
     </header>
 
-    <!-- Ngăn cài đặt Google Sheet & Sao lưu -->
+    <!-- Ngăn cài đặt Google Sheet -->
     <section class="sync-drawer" id="syncDrawer">
       <div style="font-size:0.85rem; font-weight:700; margin-bottom:6px; color:#93c5fd;">
         Kết nối Google Sheet & Tiện ích dữ liệu
       </div>
       <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:8px;">
-        Ứng dụng tự động tải dữ liệu mới nhất mỗi khi bạn mở lại tab (kể cả khoản chi vừa ghi từ Phím tắt điện thoại).
+        Tự động kéo dữ liệu mới nhất khi mở lại trang (kể cả khoản chi ghi từ Phím tắt iPhone).
       </p>
       <div style="display:grid; grid-template-columns:1fr auto; gap:8px; margin-bottom:10px;">
         <input type="text" id="sheetUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
@@ -1187,13 +1215,12 @@
         <span class="nav-icon">💸</span><span>Thu - Chi</span>
       </button>
       <button class="nav-btn" onclick="switchView('budgets', this)">
-        <span class="nav-icon">🎯</span><span>Hũ & Vay</span>
+        <span class="nav-icon">🎯</span><span>Hũ & Quỹ</span>
       </button>
     </nav>
 
     <!-- ==================== TAB 1: TỔNG QUAN ==================== -->
     <section id="view-overview" class="tab-view active">
-      <!-- Hero Card: Tài Sản Ròng -->
       <div class="hero-card">
         <div class="hero-top">
           <div>
@@ -1209,7 +1236,6 @@
         <div class="hero-pills" id="heroBreakdownPills"></div>
       </div>
 
-      <!-- 3 chỉ số phụ gọn 1 hàng -->
       <div class="sub-kpi-grid">
         <div class="kpi-card">
           <div class="kpi-label">Trụ vững</div>
@@ -1224,7 +1250,7 @@
         <div class="kpi-card">
           <div class="kpi-label">Chi tháng này</div>
           <div class="kpi-val c-red skeleton-target" id="kpiMonthOut">0 đ</div>
-          <div class="kpi-sub" id="kpiMonthInSub">Thu: 0 đ</div>
+          <div class="kpi-sub" id="kpiMonthCompSub">Thu: 0 đ</div>
         </div>
       </div>
 
@@ -1240,7 +1266,7 @@
         <div class="quick-bar" id="quickChipsContainer"></div>
       </div>
 
-      <!-- Biểu đồ SVG sắc nét + Phân bổ chi tiêu -->
+      <!-- Biểu đồ Cơ cấu tài sản + So sánh Chi tiêu tháng này vs tháng trước -->
       <div class="grid-2">
         <div class="panel">
           <div class="panel-head">
@@ -1261,10 +1287,28 @@
 
         <div class="panel">
           <div class="panel-head">
-            <span class="panel-title">Chi Tiêu Tháng Này</span>
+            <span class="panel-title">Chi Tiêu Tháng Này vs. Tháng Trước</span>
             <span style="font-size:0.76rem; color:var(--text-muted);" id="currentMonthLabel"></span>
           </div>
+          <div class="mom-banner" id="momSummaryBanner" style="display:none;"></div>
           <div id="categoryBarsContainer"></div>
+        </div>
+      </div>
+
+      <!-- Biểu đồ Tăng trưởng Tài sản ròng theo tháng -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">📈 Tăng Trưởng Tài Sản Ròng Theo Tháng</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="font-size:0.76rem; color:var(--green); font-weight:600;" id="nwTrendSummary"></span>
+            <button class="btn" style="padding:4px 9px; font-size:0.74rem;" onclick="openHistoryModal()">+ Ghi mốc cũ</button>
+          </div>
+        </div>
+        <div class="trend-tooltip" id="nwTrendTooltip">
+          <span>Chạm vào từng điểm trên biểu đồ để xem chi tiết Tiền mặt & Vàng theo tháng.</span>
+        </div>
+        <div class="trend-wrap">
+          <svg class="trend-svg" viewBox="0 0 640 195" id="nwTrendSvg"></svg>
         </div>
       </div>
     </section>
@@ -1274,9 +1318,11 @@
       <div class="panel">
         <div class="panel-head">
           <span class="panel-title c-amber">🪙 Giá Vàng & Quy Đổi Tiền Mặt</span>
-          <div style="display:flex; align-items:center; gap:8px; font-size:0.75rem;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:0.75rem;">
             <span style="color:var(--text-muted);" id="goldUpdatedTime">Cập nhật: --</span>
-            <button class="btn btn-gold" style="padding:4px 9px;" onclick="pullFromSheet(false)">Cập nhật</button>
+            <button class="btn btn-primary" style="padding:5px 10px;" onclick="openGoldTradeModal('buy')">💰 Mua / Bán vàng</button>
+            <button class="btn" style="padding:5px 9px;" onclick="openGoldRateModal()">✏️ Sửa giá</button>
+            <button class="btn btn-gold" style="padding:5px 9px;" onclick="pullFromSheet(false)">🔄 API</button>
           </div>
         </div>
 
@@ -1294,12 +1340,12 @@
           <div class="gold-rate-card">
             <h4>Vàng Thế Giới Quy Đổi (1 Chỉ)</h4>
             <div class="price-line"><span>Quy đổi VNĐ:</span><strong class="c-blue" id="rateWorldBuy">0 đ</strong></div>
-            <div class="price-line"><span>Nguồn:</span><span style="color:var(--text-muted);">Google Finance</span></div>
+            <div class="price-line"><span>Nguồn:</span><span style="color:var(--text-muted);">XAU/USD × USD/VND</span></div>
           </div>
         </div>
 
         <div class="form-grid">
-          <input type="text" id="goldName" placeholder="Tên khoản vàng (VD: Nhẫn 9999)" />
+          <input type="text" id="goldName" placeholder="Ghi nhận vàng có sẵn (VD: Nhẫn 9999)" />
           <select id="goldType">
             <option value="Vàng Nhẫn Trơn 9999">Vàng Nhẫn Trơn 9999</option>
             <option value="Vàng Miếng SJC 9999">Vàng Miếng SJC 9999</option>
@@ -1310,7 +1356,7 @@
             <input type="text" inputmode="decimal" id="goldCost" placeholder="Vốn mua (đ)" oninput="handleSmartMoneyInput(this)" />
             <button type="button" class="k-btn" onclick="multiplyInput('goldCost', 1000)">+000</button>
           </div>
-          <button class="btn btn-primary" onclick="addGoldHolding()">+ Thêm vàng</button>
+          <button class="btn" onclick="addGoldHolding()">+ Thêm nhanh</button>
         </div>
 
         <div class="table-wrap">
@@ -1370,7 +1416,7 @@
                 <tr>
                   <th>Tên ví / Tài khoản</th>
                   <th class="num">Số dư (đ)</th>
-                  <th style="width:30px;"></th>
+                  <th style="width:68px; text-align:right;">Khớp / Xóa</th>
                 </tr>
               </thead>
               <tbody id="liquidTableBody"></tbody>
@@ -1390,7 +1436,7 @@
                   <tr>
                     <th>Tài sản</th>
                     <th class="num">Giá trị (đ)</th>
-                    <th style="width:30px;"></th>
+                    <th style="width:68px; text-align:right;">Khớp / Xóa</th>
                   </tr>
                 </thead>
                 <tbody id="investTableBody"></tbody>
@@ -1409,7 +1455,7 @@
                   <tr>
                     <th>Khoản nợ</th>
                     <th class="num">Dư nợ (đ)</th>
-                    <th style="width:30px;"></th>
+                    <th style="width:68px; text-align:right;">Khớp / Xóa</th>
                   </tr>
                 </thead>
                 <tbody id="debtTableBody"></tbody>
@@ -1420,7 +1466,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: SỔ THU - CHI (DẠNG THẺ GOM NGÀY) ==================== -->
+    <!-- ==================== TAB 3: SỔ THU - CHI ==================== -->
     <section id="view-ledger" class="tab-view">
       <div class="panel">
         <div class="panel-head">
@@ -1431,7 +1477,6 @@
           </div>
         </div>
 
-        <!-- Thanh lọc & Tìm kiếm -->
         <div style="display:grid; grid-template-columns:1fr auto auto; gap:7px; margin-bottom:12px;">
           <input type="text" id="searchTxInput" placeholder="🔍 Tìm ghi chú, danh mục, ví..." oninput="renderLedger()" />
           <input type="month" id="filterMonth" style="width:auto; padding:6px 8px; font-size:0.78rem;" onchange="renderLedger()" />
@@ -1443,7 +1488,6 @@
           </select>
         </div>
 
-        <!-- Tổng kết theo bộ lọc -->
         <div class="ledger-summary-strip">
           <div class="ls-box">
             <span>Tổng Thu</span>
@@ -1459,21 +1503,47 @@
           </div>
         </div>
 
-        <!-- Danh sách thẻ gom theo ngày -->
         <div id="ledgerGroupedContainer"></div>
       </div>
     </section>
 
-    <!-- ==================== TAB 4: HŨ & VAY ==================== -->
+    <!-- ==================== TAB 4: HŨ NGÂN SÁCH, QUỸ MỤC TIÊU & VAY ==================== -->
     <section id="view-budgets" class="tab-view">
+      <!-- 1. Quỹ Mục Tiêu / Sự Kiện tách riêng (Sinking Funds) -->
       <div class="panel">
         <div class="panel-head">
-          <span class="panel-title">1. Hũ Ngân Sách (Chạm tên hũ để soi chi tiết)</span>
+          <div>
+            <span class="panel-title" style="color:#c4b5fd;">🎯 Quỹ Mục Tiêu / Sự Kiện Tách Riêng (Sinking Funds)</span>
+            <div style="font-size:0.73rem; color:var(--text-muted); margin-top:2px;">
+              Dành cho khoản chi lớn (Quà Tết, Chuyển việc, Mua sắm lớn...) — không làm lệch Hạn mức chi/ngày.
+            </div>
+          </div>
+          <span style="font-size:0.78rem; color:#c4b5fd; font-weight:700;" id="totalFundSumLabel">Đã để dành: 0 đ</span>
+        </div>
+
+        <div class="form-grid">
+          <input type="text" id="fundName" placeholder="Tên quỹ (VD: Quà Tết, Dự phòng...)" />
+          <div class="money-input-wrap">
+            <input type="text" inputmode="decimal" id="fundTarget" placeholder="Mục tiêu (đ)" oninput="handleSmartMoneyInput(this)" />
+            <button type="button" class="k-btn" onclick="multiplyInput('fundTarget', 1000)">+000</button>
+          </div>
+          <input type="date" id="fundDeadline" title="Hạn dự kiến (tùy chọn)" />
+          <button class="btn btn-primary" onclick="addSinkingFund()">+ Tạo quỹ</button>
+        </div>
+
+        <div class="funds-grid" id="sinkingFundsContainer"></div>
+      </div>
+
+      <!-- 2. Hũ Ngân Sách Hàng Tháng -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">1. Hũ Ngân Sách Tháng (Chạm tên hũ để soi chi tiết)</span>
           <span style="font-size:0.78rem; color:var(--amber); font-weight:700;" id="totalBudgetSumLabel">Tổng hũ: 0 đ</span>
         </div>
         <div id="budgetJarsContainer"></div>
       </div>
 
+      <!-- 3. Định kỳ & Vay nợ -->
       <div class="grid-2">
         <div class="panel">
           <div class="panel-head">
@@ -1535,15 +1605,17 @@
     </section>
   </div>
 
-  <!-- Nút (+) nổi ghi giao dịch 3 giây -->
+  <!-- Nút (+) nổi ghi giao dịch -->
   <button class="fab-btn" onclick="openQuickTxModal(null)" title="Ghi giao dịch mới">+</button>
 
-  <!-- Modal Thêm / Sửa Giao Dịch (Hỗ trợ gõ phép tính như 35+25 hoặc 45k*2) -->
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. Modal Thêm / Sửa Giao Dịch -->
   <div class="modal-backdrop" id="quickTxModal" onclick="if(event.target===this) closeQuickTxModal()">
     <div class="modal-sheet">
       <div class="modal-head">
         <h3 id="modalTxTitle">⚡ Ghi Giao Dịch Nhanh</h3>
-        <button class="icon-del" onclick="closeQuickTxModal()">✕</button>
+        <button class="icon-btn icon-del" onclick="closeQuickTxModal()">✕</button>
       </div>
 
       <div class="seg-control">
@@ -1598,16 +1670,203 @@
     </div>
   </div>
 
-  <!-- Modal Tùy chỉnh nút Ghi nhanh 1 chạm -->
+  <!-- 2. Modal Mua / Bán Vàng liên kết Ví -->
+  <div class="modal-backdrop" id="goldTradeModal" onclick="if(event.target===this) closeGoldTradeModal()">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>🪙 Giao Dịch Mua / Bán Vàng</h3>
+        <button class="icon-btn icon-del" onclick="closeGoldTradeModal()">✕</button>
+      </div>
+
+      <div class="seg-control cols-2">
+        <button class="seg-btn active-gold" id="gtBuyTab" onclick="setGoldTradeMode('buy')">Mua thêm vàng (+)</button>
+        <button class="seg-btn" id="gtSellTab" onclick="setGoldTradeMode('sell')">Bán bớt vàng (-)</button>
+      </div>
+
+      <div id="gtBuyFields" style="margin-bottom:10px;">
+        <label style="font-size:0.72rem; color:var(--text-muted);">Loại vàng mua</label>
+        <select id="gtGoldType" onchange="autoSuggestGoldTotal()">
+          <option value="Vàng Nhẫn Trơn 9999">Vàng Nhẫn Trơn 9999</option>
+          <option value="Vàng Miếng SJC 9999">Vàng Miếng SJC 9999</option>
+          <option value="Vàng Thế Giới Quy Đổi (XAU/VND)">Vàng Thế Giới Quy Đổi (XAU/VND)</option>
+        </select>
+      </div>
+
+      <div id="gtSellFields" style="display:none; margin-bottom:10px;">
+        <label style="font-size:0.72rem; color:var(--text-muted);">Chọn khoản vàng đang có để bán</label>
+        <select id="gtHoldingSelect" onchange="updateSellGoldPreview()"></select>
+        <div id="gtHoldingInfo" style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;"></div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1.4fr; gap:8px; margin-bottom:6px;">
+        <div>
+          <label style="font-size:0.72rem; color:var(--text-muted);">Số lượng (Chỉ)</label>
+          <div style="display:flex; gap:4px;">
+            <input type="number" id="gtChi" step="0.5" min="0" placeholder="VD: 1" oninput="autoSuggestGoldTotal()" />
+            <button type="button" class="k-btn" id="gtSellAllBtn" style="display:none; font-size:0.72rem;" onclick="fillSellAllGold()">Hết</button>
+          </div>
+        </div>
+        <div>
+          <label style="font-size:0.72rem; color:var(--text-muted);" id="gtPriceLabel">Tổng tiền thanh toán (đ)</label>
+          <div class="money-input-wrap">
+            <input type="text" inputmode="decimal" id="gtPrice" placeholder="0" oninput="handleSmartMoneyInput(this); updateSellGoldPreview()" />
+            <button type="button" class="k-btn" onclick="multiplyInput('gtPrice', 1000); updateSellGoldPreview()">+000</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box" id="gtProfitPreview" style="display:none;"></div>
+
+      <div style="display:grid; grid-template-columns:1.3fr 1fr; gap:8px; margin-bottom:10px;">
+        <div>
+          <label style="font-size:0.72rem; color:var(--text-muted);" id="gtWalletLabel">Trừ tiền từ ví</label>
+          <select id="gtWallet"></select>
+        </div>
+        <div>
+          <label style="font-size:0.72rem; color:var(--text-muted);">Ngày giao dịch</label>
+          <input type="date" id="gtDate" />
+        </div>
+      </div>
+
+      <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.78rem; color:var(--text-muted); margin-bottom:10px; cursor:pointer;">
+        <input type="checkbox" id="gtLinkWalletCheck" checked />
+        Tự động cộng / trừ tiền vào ví đã chọn
+      </label>
+
+      <input type="text" id="gtNote" placeholder="Ghi chú (VD: Mua tại Bảo Tín Minh Châu...)" style="margin-bottom:14px;" />
+
+      <button class="btn btn-primary" style="width:100%; padding:12px; font-size:0.92rem;" id="gtSubmitBtn" onclick="submitGoldTrade()">
+        Xác nhận mua vàng
+      </button>
+    </div>
+  </div>
+
+  <!-- 3. Modal Sửa tay Giá Vàng -->
+  <div class="modal-backdrop" id="goldRateModal" onclick="if(event.target===this) closeGoldRateModal()">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>✏️ Cập Nhật Giá Vàng Thực Tế (1 Chỉ)</h3>
+        <button class="icon-btn icon-del" onclick="closeGoldRateModal()">✕</button>
+      </div>
+      <p style="font-size:0.76rem; color:var(--text-muted); margin-bottom:12px;">
+        Dùng khi giá tiệm vàng bạn hay mua bán chênh nhẹ so với bảng API.
+      </p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+        <div>
+          <label style="font-size:0.72rem; color:var(--text-muted);">SJC Mua vào</label>
+          <input type="text" inputmode="numeric" id="grSjcBuy" oninput="handleSmartMoneyInput(this)" />
+        </div>
+        <div>
+          <label style="font-size:0.72rem; color:var(--text-muted);">SJC Bán ra</label>
+          <input type="text" inputmode="numeric" id="grSjcSell" oninput="handleSmartMoneyInput(this)" />
+        </div>
+        <div>
+          <label style="font-size:0.72rem; color:var(--text-muted);">Nhẫn 9999 Mua vào</label>
+          <input type="text" inputmode="numeric" id="grRingBuy" oninput="handleSmartMoneyInput(this)" />
+        </div>
+        <div>
+          <label style="font-size:0.72rem; color:var(--text-muted);">Nhẫn 9999 Bán ra</label>
+          <input type="text" inputmode="numeric" id="grRingSell" oninput="handleSmartMoneyInput(this)" />
+        </div>
+      </div>
+      <div style="margin-bottom:14px;">
+        <label style="font-size:0.72rem; color:var(--text-muted);">Vàng Thế Giới Quy Đổi (1 Chỉ)</label>
+        <input type="text" inputmode="numeric" id="grWorldBuy" oninput="handleSmartMoneyInput(this)" />
+      </div>
+      <button class="btn btn-primary" style="width:100%; padding:11px;" onclick="saveManualGoldRates()">Lưu bảng giá & Đồng bộ Sheet</button>
+    </div>
+  </div>
+
+  <!-- 4. Modal Khớp Số Dư Ví -->
+  <div class="modal-backdrop" id="reconcileModal" onclick="if(event.target===this) closeReconcileModal()">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="recWalletTitle">⚖️ Khớp Số Dư Thực Tế</h3>
+        <button class="icon-btn icon-del" onclick="closeReconcileModal()">✕</button>
+      </div>
+      <div class="info-box">
+        Số dư đang ghi trên app: <strong id="recCurrentBal" class="c-blue">0 đ</strong>
+      </div>
+      <label style="font-size:0.74rem; color:var(--text-muted); display:block; margin-bottom:5px;">Nhập đúng số dư hiện có trong ngân hàng / ví mặt:</label>
+      <div class="money-input-wrap" style="margin-bottom:10px;">
+        <input type="text" inputmode="decimal" id="recActualBal" class="big-amount-input" placeholder="0" oninput="handleSmartMoneyInput(this); previewReconcileDiff()" onkeydown="if(event.key==='Enter') submitReconcile()" />
+        <button type="button" class="k-btn" onclick="multiplyInput('recActualBal', 1000); previewReconcileDiff()">+000</button>
+      </div>
+      <div class="info-box" id="recDiffPreview">Nhập số dư thực tế để tính khoản chênh lệch.</div>
+      <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.78rem; color:var(--text-muted); margin-bottom:14px; cursor:pointer;">
+        <input type="checkbox" id="recLogTxCheck" checked />
+        Tự ghi 1 dòng "Điều chỉnh lệch sổ" vào Sổ Thu - Chi
+      </label>
+      <button class="btn btn-primary" style="width:100%; padding:12px;" onclick="submitReconcile()">Xác nhận khớp số dư</button>
+    </div>
+  </div>
+
+  <!-- 5. Modal Nạp / Chi Quỹ Mục Tiêu -->
+  <div class="modal-backdrop" id="fundActionModal" onclick="if(event.target===this) closeFundActionModal()">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="faTitle">🎯 Quỹ Mục Tiêu</h3>
+        <button class="icon-btn icon-del" onclick="closeFundActionModal()">✕</button>
+      </div>
+      <div class="seg-control cols-2">
+        <button class="seg-btn active-inc" id="faModeAdd" onclick="setFundActionMode('add')">+ Nạp vào quỹ</button>
+        <button class="seg-btn" id="faModeSpend" onclick="setFundActionMode('spend')">💸 Chi tiêu từ quỹ</button>
+      </div>
+      <p id="faDesc" style="font-size:0.76rem; color:var(--text-muted); margin-bottom:10px;"></p>
+      <div class="money-input-wrap" style="margin-bottom:10px;">
+        <input type="text" inputmode="decimal" id="faAmount" class="big-amount-input" placeholder="0" oninput="handleSmartMoneyInput(this)" onkeydown="if(event.key==='Enter') submitFundAction()" />
+        <button type="button" class="k-btn" onclick="multiplyInput('faAmount', 1000)">+000</button>
+      </div>
+      <div id="faWalletWrap" style="display:none; margin-bottom:10px;">
+        <label style="font-size:0.72rem; color:var(--text-muted);">Trừ tiền thực tế từ ví</label>
+        <select id="faWallet"></select>
+      </div>
+      <input type="text" id="faNote" placeholder="Ghi chú (tùy chọn)..." style="margin-bottom:14px;" onkeydown="if(event.key==='Enter') submitFundAction()" />
+      <button class="btn btn-primary" style="width:100%; padding:12px;" id="faSubmitBtn" onclick="submitFundAction()">Xác nhận</button>
+    </div>
+  </div>
+
+  <!-- 6. Modal Thêm / Sửa Mốc Tài Sản Các Tháng Cũ -->
+  <div class="modal-backdrop" id="historyModal" onclick="if(event.target===this) closeHistoryModal()">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>📈 Lịch Sử Mốc Tài Sản Theo Tháng</h3>
+        <button class="icon-btn icon-del" onclick="closeHistoryModal()">✕</button>
+      </div>
+      <p style="font-size:0.76rem; color:var(--text-muted); margin-bottom:10px;">
+        Tháng hiện tại được tự động cập nhật. Bạn có thể thêm các tháng trước để xem ngay đường tăng trưởng.
+      </p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+        <div>
+          <label style="font-size:0.72rem; color:var(--text-muted);">Tháng</label>
+          <input type="month" id="hmMonth" />
+        </div>
+        <div>
+          <label style="font-size:0.72rem; color:var(--text-muted);">Tiền mặt & Tiết kiệm</label>
+          <input type="text" inputmode="numeric" id="hmCash" placeholder="VD: 65.000.000" oninput="handleSmartMoneyInput(this)" />
+        </div>
+        <div>
+          <label style="font-size:0.72rem; color:var(--text-muted);">Vàng quy đổi</label>
+          <input type="text" inputmode="numeric" id="hmGold" placeholder="VD: 85.000.000" oninput="handleSmartMoneyInput(this)" />
+        </div>
+        <div>
+          <label style="font-size:0.72rem; color:var(--text-muted);">Tổng nợ</label>
+          <input type="text" inputmode="numeric" id="hmDebt" placeholder="0" oninput="handleSmartMoneyInput(this)" />
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%; margin-bottom:12px;" onclick="saveHistoryPoint()">Lưu mốc tháng này</button>
+      <div id="hmList" style="display:flex; flex-direction:column; gap:6px;"></div>
+    </div>
+  </div>
+
+  <!-- 7. Modal Tùy chỉnh nút Ghi nhanh 1 chạm -->
   <div class="modal-backdrop" id="presetsModal" onclick="if(event.target===this) closePresetsModal()">
     <div class="modal-sheet">
       <div class="modal-head">
         <h3>⚙️ Tùy Chỉnh Nút Ghi Nhanh</h3>
-        <button class="icon-del" onclick="closePresetsModal()">✕</button>
+        <button class="icon-btn icon-del" onclick="closePresetsModal()">✕</button>
       </div>
-
       <div id="presetsEditorList" style="display:flex; flex-direction:column; gap:7px; margin-bottom:12px;"></div>
-
       <div style="padding-top:10px; border-top:1px solid var(--border); display:grid; grid-template-columns:1fr 1fr; gap:8px;">
         <input type="text" id="newPresetLabel" placeholder="Tên (VD: Trà đá)" />
         <div class="money-input-wrap">
@@ -1620,7 +1879,7 @@
     </div>
   </div>
 
-  <!-- Thanh thông báo kèm nút Hoàn tác (Undo) -->
+  <!-- Toast kèm nút Hoàn tác -->
   <div class="toast" id="toastBox">
     <span id="toastText">Đã lưu</span>
     <button class="undo-btn" id="toastUndoBtn" style="display:none;" onclick="performUndo()">↩ Hoàn tác</button>
@@ -1645,6 +1904,18 @@
       return getTodayStr().slice(0, 7);
     }
 
+    function getPrevMonthStr(monthStr) {
+      const [y, m] = monthStr.split("-").map(Number);
+      const prev = new Date(y, m - 2, 1);
+      return `${prev.getFullYear()}-${String(prev.getMonth() + 1).padStart(2, "0")}`;
+    }
+
+    function shortMonthLabel(ym) {
+      if (!ym || !ym.includes("-")) return ym;
+      const [y, m] = ym.split("-");
+      return `T${Number(m)}/${y.slice(2)}`;
+    }
+
     const EMPTY_FALLBACK = {
       autoRunwayFromBudgets: true,
       baselineMonthlyExpense: 6000000,
@@ -1655,7 +1926,7 @@
         ringBuy: 13100000,
         ringSell: 13500000,
         worldBuy: 11700000,
-        updatedAt: "16/12/2026"
+        updatedAt: "17/12/2026"
       },
       goldHoldings: [],
       accounts: [
@@ -1679,6 +1950,8 @@
         "Mua sắm & Cá nhân": 700000,
         "Gia đình & Quà biếu": 0
       },
+      sinkingFunds: [],
+      netWorthHistory: [],
       quickPresets: [
         { label: "Ăn sáng", amount: 35000, category: "Ăn uống" },
         { label: "Cà phê", amount: 30000, category: "Ăn uống" },
@@ -1692,7 +1965,17 @@
 
     const cachedRaw = localStorage.getItem("assetGoldApp_v1");
     let state = cachedRaw ? JSON.parse(cachedRaw) : JSON.parse(JSON.stringify(EMPTY_FALLBACK));
-    if (state.autoRunwayFromBudgets === undefined) state.autoRunwayFromBudgets = true;
+    function ensureStateShape() {
+      if (state.autoRunwayFromBudgets === undefined) state.autoRunwayFromBudgets = true;
+      if (!Array.isArray(state.sinkingFunds)) state.sinkingFunds = [];
+      if (!Array.isArray(state.netWorthHistory)) state.netWorthHistory = [];
+      if (!Array.isArray(state.goldHoldings)) state.goldHoldings = [];
+      if (!Array.isArray(state.transactions)) state.transactions = [];
+      if (!Array.isArray(state.recurring)) state.recurring = [];
+      if (!Array.isArray(state.loans)) state.loans = [];
+      if (!Array.isArray(state.quickPresets)) state.quickPresets = EMPTY_FALLBACK.quickPresets;
+    }
+    ensureStateShape();
 
     let sheetApiUrl = localStorage.getItem("assetGoldSheetUrl") || DEFAULT_SHEET_URL;
     let isPrivacyMode = localStorage.getItem("assetGoldPrivacy") === "1";
@@ -1710,19 +1993,20 @@
     let lastDonutItems = [];
     let lastDonutTotal = 0;
     let expandedJarCat = null;
+    let goldTradeMode = "buy";
+    let reconcilingWalletId = null;
+    let activeFundId = null;
+    let fundActionMode = "add";
 
     // ==================== BỘ TÍNH PHÉP TOÁN NHANH TRONG Ô TIỀN ====================
     function evalMoneyExpr(raw) {
       const str = String(raw || "").trim();
       if (!str) return 0;
-
-      // Nếu chỉ là số có dấu chấm phân cách nghìn (VD: 1.500.000)
       if (/^[\d.\s]+$/.test(str)) {
         const digits = str.replace(/\D/g, "");
         return digits ? Number(digits) : 0;
       }
 
-      // Chuẩn hóa phép tính cơ bản (+ - * / và hậu tố k/K)
       const cleaned = str.replace(/×/g, "*").replace(/÷/g, "/").replace(/\s+/g, "");
       const tokens = cleaned.match(/(\d+(?:[.,]\d+)*[kKmM]?|[+\-*/])/g);
       if (!tokens || tokens.length === 0) return 0;
@@ -1734,20 +2018,15 @@
         if (lower.endsWith("k")) { mult = 1000; numPart = lower.slice(0, -1); }
         else if (lower.endsWith("m")) { mult = 1000000; numPart = lower.slice(0, -1); }
 
-        if (/^\d{1,3}(\.\d{3})+$/.test(numPart)) {
-          numPart = numPart.replace(/\./g, "");
-        } else {
-          numPart = numPart.replace(",", ".");
-        }
+        if (/^\d{1,3}(\.\d{3})+$/.test(numPart)) numPart = numPart.replace(/\./g, "");
+        else numPart = numPart.replace(",", ".");
         const n = parseFloat(numPart);
         return isNaN(n) ? 0 : n * mult;
       };
 
-      // Tách nhân/chia trước, cộng/trừ sau (không dùng eval)
       const values = [];
       const ops = [];
       let expectNum = true;
-
       for (const tok of tokens) {
         if (expectNum) {
           if (tok === "+" || tok === "-") continue;
@@ -1758,10 +2037,8 @@
           expectNum = true;
         }
       }
-
       if (values.length === 0) return 0;
 
-      // Ưu tiên * và /
       for (let i = 0; i < ops.length; ) {
         if (ops[i] === "*" || ops[i] === "/") {
           const a = values[i];
@@ -1769,18 +2046,14 @@
           const res = ops[i] === "*" ? a * b : (b !== 0 ? a / b : a);
           values.splice(i, 2, res);
           ops.splice(i, 1);
-        } else {
-          i++;
-        }
+        } else i++;
       }
 
-      // Cộng và trừ
       let total = values[0];
       for (let i = 0; i < ops.length; i++) {
         const next = values[i + 1] || 0;
         total = ops[i] === "+" ? total + next : total - next;
       }
-
       return Math.max(0, Math.round(total));
     }
 
@@ -1816,7 +2089,7 @@
       el.focus();
     }
 
-    // ==================== ĐỊNH DẠNG & HOÀN TÁC (UNDO) ====================
+    // ==================== TIỆN ÍCH ĐỊNH DẠNG & UNDO ====================
     function fmt(n, forceShow = false) {
       if (isPrivacyMode && !forceShow) return "••••••••";
       return Math.round(Number(n || 0)).toLocaleString("vi-VN") + " đ";
@@ -1860,6 +2133,9 @@
     function getCategoryIcon(cat, type) {
       if (type === "transfer") return "⇄";
       const c = String(cat || "").toLowerCase();
+      if (c.includes("vàng")) return "🪙";
+      if (c.includes("quỹ")) return "🎯";
+      if (c.includes("lệch") || c.includes("điều chỉnh")) return "⚖️";
       if (c.includes("ăn")) return "🍜";
       if (c.includes("nhà") || c.includes("điện")) return "🏠";
       if (c.includes("xe") || c.includes("xăng") || c.includes("di chuyển")) return "⛽";
@@ -1889,9 +2165,7 @@
       document.getElementById("toastText").textContent = msg;
       document.getElementById("toastUndoBtn").style.display = allowUndo && undoSnapshot ? "inline-block" : "none";
       box.classList.add("show");
-      toastTimer = setTimeout(() => {
-        box.classList.remove("show");
-      }, allowUndo ? 5000 : 2400);
+      toastTimer = setTimeout(() => box.classList.remove("show"), allowUndo ? 5000 : 2500);
     }
 
     function performUndo() {
@@ -1919,7 +2193,7 @@
       refreshAll();
     }
 
-    // ==================== ĐỒNG BỘ GOOGLE SHEET & TỰ CẬP NHẬT NGẦM ====================
+    // ==================== ĐỒNG BỘ GOOGLE SHEET ====================
     function setSyncUI(status, text) {
       document.getElementById("syncDot").className = "status-dot " + status;
       document.getElementById("syncText").textContent = text;
@@ -1952,12 +2226,23 @@
       return Math.max(100000, Number(state.baselineMonthlyExpense) || 6000000);
     }
 
-    function saveAndSync(debounced = false) {
+    function recordCurrentMonthNetWorth(cash, gold, debt) {
+      const curMonth = getCurrentMonthStr();
+      const netWorth = cash + gold - debt;
+      if (!Array.isArray(state.netWorthHistory)) state.netWorthHistory = [];
+      const idx = state.netWorthHistory.findIndex(h => h.month === curMonth);
+      const entry = { month: curMonth, netWorth, cash, gold, debt, updatedAt: getTodayStr() };
+      if (idx >= 0) state.netWorthHistory[idx] = entry;
+      else state.netWorthHistory.push(entry);
+      state.netWorthHistory.sort((a, b) => String(a.month).localeCompare(String(b.month)));
+    }
+
+    function saveAndSync(debounced = false, extraFlags = {}) {
       getEffectiveBaseline();
       localStorage.setItem("assetGoldApp_v1", JSON.stringify(state));
       if (!sheetApiUrl) return;
       if (!hasCloudSynced) {
-        setSyncUI("syncing", "Đang chờ đồng bộ dữ liệu gốc...");
+        setSyncUI("syncing", "Đang chờ tải dữ liệu gốc...");
         return;
       }
       if (debounced) {
@@ -1965,14 +2250,14 @@
         setSyncUI("syncing", "Đang đồng bộ...");
         syncTimer = setTimeout(() => {
           syncTimer = null;
-          pushToSheet();
+          pushToSheet(extraFlags);
         }, 800);
       } else {
-        pushToSheet();
+        pushToSheet(extraFlags);
       }
     }
 
-    async function pushToSheet() {
+    async function pushToSheet(extraFlags = {}) {
       if (!sheetApiUrl || !hasCloudSynced) return;
       setSyncUI("syncing", "Đang lưu lên Sheet...");
       try {
@@ -1980,12 +2265,12 @@
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           redirect: "follow",
-          body: JSON.stringify({ state })
+          body: JSON.stringify({ state, ...extraFlags })
         });
         const data = await res.json();
         if (data && data.status === "ok") {
           lastPullAt = Date.now();
-          if (data.goldRates) {
+          if (data.goldRates && !extraFlags.updateGoldRates) {
             state.goldRates = data.goldRates;
             localStorage.setItem("assetGoldApp_v1", JSON.stringify(state));
             updateKPIsOnly();
@@ -2004,9 +2289,7 @@
         if (!silent) toggleSyncDrawer();
         return;
       }
-      if (!cachedRaw && !hasCloudSynced) {
-        document.body.classList.add("is-loading");
-      }
+      if (!cachedRaw && !hasCloudSynced) document.body.classList.add("is-loading");
       setSyncUI("syncing", "Đang đồng bộ từ Sheet...");
       try {
         const res = await fetch(sheetApiUrl, { redirect: "follow" });
@@ -2016,6 +2299,7 @@
             const keepAuto = data.state.autoRunwayFromBudgets !== undefined ? data.state.autoRunwayFromBudgets : true;
             state = data.state;
             state.autoRunwayFromBudgets = keepAuto;
+            ensureStateShape();
           }
           if (data.goldRates) state.goldRates = data.goldRates;
           hasCloudSynced = true;
@@ -2025,7 +2309,7 @@
           document.body.classList.remove("is-loading");
           refreshAll();
           setSyncUI("connected", `Đã đồng bộ • Vàng: ${fmtShortDate(state.goldRates.updatedAt)}`);
-          if (!silent) showToast("Đã tải dữ liệu mới nhất!", false);
+          if (!silent) showToast("Đã cập nhật dữ liệu & giá vàng!", false);
         } else {
           document.body.classList.remove("is-loading");
           setSyncUI("error", "Lỗi phản hồi Sheet");
@@ -2036,12 +2320,9 @@
       }
     }
 
-    // Tự động đồng bộ ngầm khi quay lại web (từ Phím tắt iPhone hoặc app ngân hàng)
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible" && sheetApiUrl && hasCloudSynced && !syncTimer) {
-        if (Date.now() - lastPullAt > 15000) {
-          pullFromSheet(true);
-        }
+        if (Date.now() - lastPullAt > 15000) pullFromSheet(true);
       }
     });
 
@@ -2050,6 +2331,13 @@
       if (type === "Vàng Miếng SJC 9999") return Number(r.sjcBuy) || 13150000;
       if (type === "Vàng Thế Giới Quy Đổi (XAU/VND)") return Number(r.worldBuy) || 11700000;
       return Number(r.ringBuy) || 13100000;
+    }
+
+    function getGoldSellPrice(type) {
+      const r = state.goldRates || EMPTY_FALLBACK.goldRates;
+      if (type === "Vàng Miếng SJC 9999") return Number(r.sjcSell) || Number(r.sjcBuy) || 13550000;
+      if (type === "Vàng Thế Giới Quy Đổi (XAU/VND)") return Number(r.worldBuy) || 11700000;
+      return Number(r.ringSell) || Number(r.ringBuy) || 13500000;
     }
 
     function switchView(viewName, btn) {
@@ -2061,16 +2349,15 @@
       refreshAll();
     }
 
-    // ==================== CẬP NHẬT CHỈ SỐ TỔNG QUAN ====================
+    // ==================== CẬP NHẬT CHỈ SỐ & SO SÁNH THÁNG NÀY VS THÁNG TRƯỚC ====================
     function updateKPIsOnly() {
       const liquidSum = state.accounts.filter(a => a.group === "liquid").reduce((s, a) => s + Number(a.balance || 0), 0);
       const investSum = state.accounts.filter(a => a.group === "invest").reduce((s, a) => s + Number(a.balance || 0), 0);
       const debtSum = state.accounts.filter(a => a.group === "debt").reduce((s, a) => s + Number(a.balance || 0), 0);
       const lendSum = (state.loans || []).filter(l => l.type === "lend").reduce((s, l) => s + Number(l.amount || 0), 0);
+      const totalFundsSaved = (state.sinkingFunds || []).reduce((s, f) => s + Number(f.saved || 0), 0);
 
-      let totalGoldChi = 0;
-      let totalGoldCash = 0;
-      let totalGoldCost = 0;
+      let totalGoldChi = 0, totalGoldCash = 0, totalGoldCost = 0;
       (state.goldHoldings || []).forEach(g => {
         const chi = Number(g.chi) || 0;
         const unitPrice = getGoldBuyPrice(g.type);
@@ -2085,13 +2372,32 @@
       const baseline = getEffectiveBaseline();
       const runwayMonths = ((liquidSum + totalGoldCash) / baseline).toFixed(1);
 
+      // Ghi nhận mốc tháng hiện tại cho biểu đồ tăng trưởng (chỉ khi đã đồng bộ hoặc có số thật)
+      if (hasCloudSynced || grossAssets > 0) {
+        recordCurrentMonthNetWorth(liquidSum + investSum, totalGoldCash, debtSum);
+      }
+
       const curMonth = getCurrentMonthStr();
+      const prevMonth = getPrevMonthStr(curMonth);
       const monthTxs = state.transactions.filter(t => (t.date || "").startsWith(curMonth));
-      const monthIn = monthTxs.filter(t => t.type === "income").reduce((s, t) => s + Number(t.amount || 0), 0);
-      const monthOut = monthTxs.filter(t => t.type === "expense").reduce((s, t) => s + Number(t.amount || 0), 0);
+      const prevMonthTxs = state.transactions.filter(t => (t.date || "").startsWith(prevMonth));
+
+      // Chi tiêu thường ngày (loại trừ khoản chi từ Quỹ Mục Tiêu tách riêng khỏi Hạn mức ngày)
+      const regularMonthOut = monthTxs
+        .filter(t => t.type === "expense" && !t.isFundSpend)
+        .reduce((s, t) => s + Number(t.amount || 0), 0);
+      const monthOut = monthTxs
+        .filter(t => t.type === "expense")
+        .reduce((s, t) => s + Number(t.amount || 0), 0);
+      const prevMonthOut = prevMonthTxs
+        .filter(t => t.type === "expense")
+        .reduce((s, t) => s + Number(t.amount || 0), 0);
+      const monthIn = monthTxs
+        .filter(t => t.type === "income")
+        .reduce((s, t) => s + Number(t.amount || 0), 0);
 
       const totalBudget = Object.values(state.budgets || {}).reduce((s, v) => s + Number(v || 0), 0);
-      const budgetRemain = Math.max(0, totalBudget - monthOut);
+      const budgetRemain = Math.max(0, totalBudget - regularMonthOut);
       const now = new Date();
       const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
       const daysLeft = Math.max(1, daysInMonth - now.getDate() + 1);
@@ -2109,11 +2415,12 @@
 
       const pills = [`<span class="hero-pill">💵 Tiền mặt: <strong>${fmt(liquidSum)}</strong></span>`];
       if (investSum > 0) pills.push(`<span class="hero-pill">📈 Tiết kiệm: <strong>${fmt(investSum)}</strong></span>`);
+      if (totalFundsSaved > 0) pills.push(`<span class="hero-pill">🎯 Quỹ riêng: <strong style="color:#c4b5fd">${fmt(totalFundsSaved)}</strong></span>`);
       if (lendSum > 0) pills.push(`<span class="hero-pill">🤝 Cho mượn: <strong class="c-blue">${fmt(lendSum)}</strong></span>`);
       if (debtSum > 0) pills.push(`<span class="hero-pill">💳 Nợ: <strong class="c-red">${fmt(debtSum)}</strong></span>`);
       document.getElementById("heroBreakdownPills").innerHTML = pills.join("");
 
-      // 3 Sub KPIs
+      // 3 Sub KPIs + Nhãn so sánh Tháng này vs Tháng trước
       document.getElementById("kpiRunway").textContent = isPrivacyMode ? "•• tháng" : `${runwayMonths} tháng`;
       document.getElementById("kpiLiquidSub").textContent = `Chuẩn: ${fmtCompact(baseline)}/th`;
 
@@ -2121,46 +2428,53 @@
       document.getElementById("kpiDaysLeftSub").textContent = `Còn ${daysLeft} ngày cuối tháng`;
 
       document.getElementById("kpiMonthOut").textContent = fmt(monthOut);
-      document.getElementById("kpiMonthInSub").textContent = `Thu: ${fmtCompact(monthIn)}`;
+      const compSub = document.getElementById("kpiMonthCompSub");
+      if (prevMonthOut > 0) {
+        const diffPct = Math.round(((monthOut - prevMonthOut) / prevMonthOut) * 100);
+        const cls = diffPct <= 0 ? "mom-good" : "mom-bad";
+        const arrow = diffPct > 0 ? "↑" : diffPct < 0 ? "↓" : "→";
+        compSub.innerHTML = `<span class="mom-pill ${cls}">${arrow} ${Math.abs(diffPct)}% vs ${shortMonthLabel(prevMonth)}</span>`;
+      } else {
+        compSub.textContent = `Thu: ${fmtCompact(monthIn)}`;
+      }
 
       // Labels khác
       document.getElementById("sumLiquid").textContent = fmt(liquidSum);
       document.getElementById("sumInvest").textContent = fmt(investSum);
       document.getElementById("sumDebt").textContent = fmt(debtSum);
       document.getElementById("totalGrossAssetLabel").textContent = fmt(grossAssets);
-      document.getElementById("currentMonthLabel").textContent = `Tháng ${curMonth}`;
+      document.getElementById("currentMonthLabel").textContent = `${shortMonthLabel(curMonth)} vs ${shortMonthLabel(prevMonth)}`;
       document.getElementById("totalBudgetSumLabel").textContent = `Tổng hũ: ${fmt(totalBudget)}`;
+      document.getElementById("totalFundSumLabel").textContent = `Đã để dành: ${fmt(totalFundsSaved)}`;
 
       const baseIn = document.getElementById("baselineExpenseInput");
-      if (document.activeElement !== baseIn) {
-        baseIn.value = baseline.toLocaleString("vi-VN");
-      }
+      if (document.activeElement !== baseIn) baseIn.value = baseline.toLocaleString("vi-VN");
       baseIn.disabled = !!state.autoRunwayFromBudgets;
       document.getElementById("autoRunwayCheck").checked = !!state.autoRunwayFromBudgets;
 
-      return { liquidSum, investSum, debtSum, totalGoldCash, monthTxs, monthOut };
+      return { liquidSum, investSum, debtSum, totalGoldCash, monthTxs, prevMonthTxs, monthOut, prevMonthOut, prevMonth };
     }
 
     function refreshAll() {
       applyPrivacyUI();
-      const { liquidSum, investSum, debtSum, totalGoldCash, monthTxs, monthOut } = updateKPIsOnly();
+      const info = updateKPIsOnly();
       renderQuickChips();
-      renderSvgDonut(totalGoldCash);
-      renderCategoryBars(monthTxs, monthOut);
+      renderSvgDonut(info.totalGoldCash);
+      renderCategoryBarsWithMoM(info.monthTxs, info.prevMonthTxs, info.monthOut, info.prevMonthOut, info.prevMonth);
+      renderNetWorthTrendChart();
       renderGoldSection();
-      renderAssetsTab(liquidSum, investSum, debtSum);
+      renderAssetsTab();
       populateSelects();
       renderLedger();
-      renderBudgetsTab(monthTxs);
+      renderBudgetsTab(info.monthTxs);
     }
 
-    // ==================== BIỂU ĐỒ SVG DONUT SẮC NÉT ====================
+    // ==================== BIỂU ĐỒ SVG DONUT ====================
     function renderSvgDonut(totalGoldCash) {
       const svg = document.getElementById("assetDonutSvg");
       const items = state.accounts
         .filter(a => a.group !== "debt" && Number(a.balance) > 0)
         .map(a => ({ name: a.name, value: Number(a.balance) }));
-
       if (totalGoldCash > 0) items.push({ name: "Vàng quy đổi", value: totalGoldCash });
 
       const total = items.reduce((s, a) => s + a.value, 0);
@@ -2180,7 +2494,6 @@
 
       let offset = 0;
       const gap = items.length > 1 ? 3 : 0;
-
       svg.innerHTML = items.map((item, i) => {
         const rawLen = (item.value / total) * C;
         const dashLen = Math.max(2, rawLen - gap);
@@ -2188,22 +2501,15 @@
         const isActive = activeDonutIdx === i;
         const opacity = activeDonutIdx === -1 || isActive ? 1 : 0.35;
         const circle = `
-          <circle
-            class="donut-slice ${isActive ? "active" : ""}"
-            cx="100" cy="100" r="${r}"
-            stroke="${color}"
-            stroke-dasharray="${dashLen} ${C - dashLen}"
-            stroke-dashoffset="${-offset}"
-            style="opacity:${opacity}"
-            onclick="event.stopPropagation(); focusDonutSlice(${i})"
-          />
+          <circle class="donut-slice ${isActive ? "active" : ""}" cx="100" cy="100" r="${r}"
+            stroke="${color}" stroke-dasharray="${dashLen} ${C - dashLen}" stroke-dashoffset="${-offset}"
+            style="opacity:${opacity}" onclick="event.stopPropagation(); focusDonutSlice(${i})" />
         `;
         offset += rawLen;
         return circle;
       }).join("");
 
       updateDonutCenterText();
-
       document.getElementById("assetLegend").innerHTML = items.map((item, i) => {
         const pct = Math.round((item.value / total) * 100);
         const color = CHART_COLORS[i % CHART_COLORS.length];
@@ -2246,27 +2552,72 @@
       }
     }
 
-    function renderCategoryBars(monthTxs, totalOut) {
+    // ==================== SO SÁNH CHI TIÊU THÁNG NÀY VS THÁNG TRƯỚC ====================
+    function renderCategoryBarsWithMoM(monthTxs, prevMonthTxs, totalOut, prevTotalOut, prevMonth) {
       const box = document.getElementById("categoryBarsContainer");
-      const map = {};
+      const banner = document.getElementById("momSummaryBanner");
+
+      const curMap = {};
       monthTxs.filter(t => t.type === "expense").forEach(t => {
-        map[t.category] = (map[t.category] || 0) + Number(t.amount || 0);
+        curMap[t.category] = (curMap[t.category] || 0) + Number(t.amount || 0);
       });
 
-      const entries = Object.entries(map).sort((a, b) => b[1] - a[1]);
+      const prevMap = {};
+      prevMonthTxs.filter(t => t.type === "expense").forEach(t => {
+        prevMap[t.category] = (prevMap[t.category] || 0) + Number(t.amount || 0);
+      });
+
+      if (prevTotalOut > 0) {
+        const totalDiff = totalOut - prevTotalOut;
+        const pct = Math.round((totalDiff / prevTotalOut) * 100);
+        const allCats = new Set([...Object.keys(curMap), ...Object.keys(prevMap)]);
+        let maxUpCat = null, maxUpDiff = 0;
+        let maxDownCat = null, maxDownDiff = 0;
+
+        allCats.forEach(cat => {
+          const d = (curMap[cat] || 0) - (prevMap[cat] || 0);
+          if (d > maxUpDiff) { maxUpDiff = d; maxUpCat = cat; }
+          if (d < maxDownDiff) { maxDownDiff = d; maxDownCat = cat; }
+        });
+
+        let line1 = totalDiff <= 0
+          ? `<span class="c-green">✅ Chi ít hơn ${shortMonthLabel(prevMonth)}: <strong>${fmt(Math.abs(totalDiff))}</strong> (${pct}%)</span>`
+          : `<span class="c-red">⚠️ Chi cao hơn ${shortMonthLabel(prevMonth)}: <strong>+${fmt(totalDiff)}</strong> (+${pct}%)</span>`;
+
+        let line2 = "";
+        if (maxUpCat && maxUpDiff > 0) {
+          line2 = `Tăng mạnh nhất: <strong style="color:var(--text-main)">${esc(maxUpCat)}</strong> (<span class="c-red">+${fmtCompact(maxUpDiff)}</span>)`;
+        } else if (maxDownCat && maxDownDiff < 0) {
+          line2 = `Tiết kiệm tốt nhất: <strong style="color:var(--text-main)">${esc(maxDownCat)}</strong> (<span class="c-green">-${fmtCompact(Math.abs(maxDownDiff))}</span>)`;
+        }
+
+        banner.innerHTML = `<div>${line1}</div>${line2 ? `<div>${line2}</div>` : ""}`;
+        banner.style.display = "flex";
+      } else {
+        banner.style.display = "none";
+      }
+
+      const entries = Object.entries(curMap).sort((a, b) => b[1] - a[1]);
       if (entries.length === 0) {
-        box.innerHTML = `<p style="color:var(--text-muted); font-size:0.82rem; padding:32px 0; text-align:center;">Chưa có khoản chi nào trong tháng này.</p>`;
+        box.innerHTML = `<p style="color:var(--text-muted); font-size:0.82rem; padding:26px 0; text-align:center;">Chưa có khoản chi nào trong tháng này.</p>`;
         return;
       }
 
       box.innerHTML = entries.map(([cat, amt], i) => {
         const pct = totalOut > 0 ? Math.round((amt / totalOut) * 100) : 0;
         const color = CHART_COLORS[i % CHART_COLORS.length];
+        const prevAmt = prevMap[cat] || 0;
+        let deltaTag = "";
+        if (prevAmt > 0) {
+          const diff = amt - prevAmt;
+          if (diff > 0) deltaTag = `<span class="mom-pill mom-bad" style="margin-left:5px;">↑ +${fmtCompact(diff)}</span>`;
+          else if (diff < 0) deltaTag = `<span class="mom-pill mom-good" style="margin-left:5px;">↓ -${fmtCompact(Math.abs(diff))}</span>`;
+        }
         return `
           <div class="bar-row">
             <div class="bar-meta">
               <span>${getCategoryIcon(cat, "expense")} ${esc(cat)}</span>
-              <span><strong>${fmt(amt)}</strong> (${pct}%)</span>
+              <span><strong>${fmt(amt)}</strong> (${pct}%)${deltaTag}</span>
             </div>
             <div class="bar-track">
               <div class="bar-fill" style="width:${pct}%; background:${color};"></div>
@@ -2274,6 +2625,515 @@
           </div>
         `;
       }).join("");
+    }
+
+    // ==================== BIỂU ĐỒ TĂNG TRƯỞNG TÀI SẢN RÒNG THEO THÁNG ====================
+    function renderNetWorthTrendChart() {
+      const svg = document.getElementById("nwTrendSvg");
+      const summaryEl = document.getElementById("nwTrendSummary");
+      const list = (state.netWorthHistory || []).slice(-12);
+
+      if (list.length === 0) {
+        svg.innerHTML = `<text x="320" y="100" text-anchor="middle" fill="#94a3b8" font-size="13">Chưa có dữ liệu mốc tháng.</text>`;
+        summaryEl.textContent = "";
+        return;
+      }
+
+      if (list.length >= 2) {
+        const first = list[0].netWorth;
+        const last = list[list.length - 1].netWorth;
+        const diff = last - first;
+        const pct = first > 0 ? Math.round((diff / first) * 100) : 0;
+        summaryEl.textContent = isPrivacyMode
+          ? "••••••"
+          : `${diff >= 0 ? "↑" : "↓"} ${fmtSigned(diff)} (${pct >= 0 ? "+" : ""}${pct}%)`;
+        summaryEl.style.color = diff >= 0 ? "var(--green)" : "var(--red)";
+      } else {
+        summaryEl.textContent = `1 mốc (${shortMonthLabel(list[0].month)})`;
+        summaryEl.style.color = "var(--text-muted)";
+      }
+
+      const W = 640, H = 195;
+      const padL = 62, padR = 24, padT = 22, padB = 32;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const vals = list.map(d => Number(d.netWorth) || 0);
+      let minV = Math.min(...vals);
+      let maxV = Math.max(...vals);
+      if (minV === maxV) {
+        minV = Math.max(0, minV * 0.85);
+        maxV = maxV * 1.15 || 10000000;
+      } else {
+        const pad = (maxV - minV) * 0.18;
+        minV = Math.max(0, minV - pad);
+        maxV = maxV + pad;
+      }
+
+      const getX = (i) => list.length === 1 ? padL + plotW / 2 : padL + (i / (list.length - 1)) * plotW;
+      const getY = (v) => padT + plotH - ((v - minV) / (maxV - minV)) * plotH;
+
+      // Grid ngang 3 mức
+      const gridVals = [minV, (minV + maxV) / 2, maxV];
+      let html = `
+        <defs>
+          <linearGradient id="nwGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#10b981" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="#10b981" stop-opacity="0.01" />
+          </linearGradient>
+        </defs>
+      `;
+
+      gridVals.forEach(gv => {
+        const y = getY(gv).toFixed(1);
+        html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#22304a" stroke-dasharray="4 4" />`;
+        html += `<text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#94a3b8" font-size="11">${fmtCompact(gv)}</text>`;
+      });
+
+      const pts = list.map((d, i) => ({ x: getX(i), y: getY(d.netWorth), d, i }));
+
+      if (pts.length >= 2) {
+        const linePath = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+        const areaPath = `${linePath} L${pts[pts.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)} L${pts[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+        html += `<path d="${areaPath}" fill="url(#nwGrad)" />`;
+        html += `<path d="${linePath}" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />`;
+      }
+
+      pts.forEach(p => {
+        html += `
+          <g style="cursor:pointer;" onclick="selectTrendPoint(${p.i})">
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="14" fill="transparent" />
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5.5" fill="#10b981" stroke="#070b14" stroke-width="2.5" />
+            <text x="${p.x.toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#94a3b8" font-size="11">${shortMonthLabel(p.d.month)}</text>
+          </g>
+        `;
+      });
+
+      svg.innerHTML = html;
+      selectTrendPoint(pts.length - 1);
+    }
+
+    function selectTrendPoint(idx) {
+      const list = (state.netWorthHistory || []).slice(-12);
+      const p = list[idx];
+      if (!p) return;
+      document.getElementById("nwTrendTooltip").innerHTML = `
+        <span><strong style="color:var(--text-main)">Tháng ${p.month}</strong> • Tài sản ròng: <strong class="c-green">${fmt(p.netWorth)}</strong></span>
+        <span>Tiền: <strong style="color:var(--text-main)">${fmtCompact(p.cash)}</strong> • Vàng: <strong class="c-amber">${fmtCompact(p.gold)}</strong>${p.debt > 0 ? ` • Nợ: <strong class="c-red">${fmtCompact(p.debt)}</strong>` : ""}</span>
+      `;
+    }
+
+    function openHistoryModal() {
+      document.getElementById("hmMonth").value = getPrevMonthStr(getCurrentMonthStr());
+      document.getElementById("hmCash").value = "";
+      document.getElementById("hmGold").value = "";
+      document.getElementById("hmDebt").value = "0";
+      renderHistoryModalList();
+      document.getElementById("historyModal").classList.add("open");
+    }
+
+    function closeHistoryModal() {
+      document.getElementById("historyModal").classList.remove("open");
+    }
+
+    function renderHistoryModalList() {
+      const box = document.getElementById("hmList");
+      const list = [...(state.netWorthHistory || [])].reverse();
+      box.innerHTML = list.map(h => `
+        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-input); padding:7px 10px; border-radius:8px; border:1px solid var(--border); font-size:0.8rem;">
+          <div>
+            <strong>${esc(h.month)}</strong> • <span class="c-green">${fmt(h.netWorth)}</span>
+            <span style="color:var(--text-muted); font-size:0.72rem;">(Tiền ${fmtCompact(h.cash)} / Vàng ${fmtCompact(h.gold)})</span>
+          </div>
+          ${h.month !== getCurrentMonthStr() ? `<button class="icon-btn icon-del" onclick="deleteHistoryPoint('${esc(h.month)}')">✕</button>` : `<span style="font-size:0.7rem; color:var(--blue);">Hiện tại</span>`}
+        </div>
+      `).join("");
+    }
+
+    function saveHistoryPoint() {
+      const month = document.getElementById("hmMonth").value;
+      const cash = evalMoneyExpr(document.getElementById("hmCash").value);
+      const gold = evalMoneyExpr(document.getElementById("hmGold").value);
+      const debt = evalMoneyExpr(document.getElementById("hmDebt").value);
+      if (!month) return;
+      const netWorth = cash + gold - debt;
+      const idx = state.netWorthHistory.findIndex(h => h.month === month);
+      const entry = { month, netWorth, cash, gold, debt, updatedAt: getTodayStr() };
+      if (idx >= 0) state.netWorthHistory[idx] = entry;
+      else state.netWorthHistory.push(entry);
+      state.netWorthHistory.sort((a, b) => String(a.month).localeCompare(String(b.month)));
+      saveAndSync(false);
+      renderHistoryModalList();
+      renderNetWorthTrendChart();
+      showToast(`Đã lưu mốc tháng ${month}`);
+    }
+
+    function deleteHistoryPoint(month) {
+      state.netWorthHistory = (state.netWorthHistory || []).filter(h => h.month !== month);
+      saveAndSync(false);
+      renderHistoryModalList();
+      renderNetWorthTrendChart();
+    }
+
+    // ==================== MUA / BÁN VÀNG & SỬA GIÁ TAY ====================
+    function openGoldTradeModal(mode = "buy") {
+      populateSelects();
+      document.getElementById("gtDate").value = getTodayStr();
+      document.getElementById("gtChi").value = "";
+      document.getElementById("gtPrice").value = "";
+      document.getElementById("gtNote").value = "";
+      document.getElementById("gtLinkWalletCheck").checked = true;
+      document.getElementById("gtWallet").value = state.defaultQuickWalletId || (state.accounts[0]?.id || "");
+      setGoldTradeMode(mode);
+      document.getElementById("goldTradeModal").classList.add("open");
+    }
+
+    function closeGoldTradeModal() {
+      document.getElementById("goldTradeModal").classList.remove("open");
+    }
+
+    function setGoldTradeMode(mode) {
+      goldTradeMode = mode;
+      document.getElementById("gtBuyTab").className = "seg-btn" + (mode === "buy" ? " active-gold" : "");
+      document.getElementById("gtSellTab").className = "seg-btn" + (mode === "sell" ? " active-exp" : "");
+      document.getElementById("gtBuyFields").style.display = mode === "buy" ? "block" : "none";
+      document.getElementById("gtSellFields").style.display = mode === "sell" ? "block" : "none";
+      document.getElementById("gtSellAllBtn").style.display = mode === "sell" ? "inline-block" : "none";
+      document.getElementById("gtPriceLabel").textContent = mode === "buy" ? "Tổng tiền mua (đ)" : "Tổng tiền thu về (đ)";
+      document.getElementById("gtWalletLabel").textContent = mode === "buy" ? "Trừ tiền từ ví" : "Cộng tiền vào ví";
+      document.getElementById("gtSubmitBtn").textContent = mode === "buy" ? "Xác nhận mua vàng" : "Xác nhận bán vàng";
+
+      if (mode === "sell") {
+        const sel = document.getElementById("gtHoldingSelect");
+        const list = state.goldHoldings || [];
+        sel.innerHTML = list.length === 0
+          ? `<option value="">(Chưa có khoản vàng nào)</option>`
+          : list.map(g => `<option value="${g.id}">${esc(g.name)} — ${g.chi} chỉ (${esc(g.type)})</option>`).join("");
+      }
+      autoSuggestGoldTotal();
+    }
+
+    function fillSellAllGold() {
+      const h = (state.goldHoldings || []).find(g => g.id === document.getElementById("gtHoldingSelect").value);
+      if (!h) return;
+      document.getElementById("gtChi").value = h.chi;
+      autoSuggestGoldTotal();
+    }
+
+    function autoSuggestGoldTotal() {
+      const chi = Math.max(0, Number(document.getElementById("gtChi").value) || 0);
+      if (goldTradeMode === "buy") {
+        const type = document.getElementById("gtGoldType").value;
+        const unitSell = getGoldSellPrice(type);
+        if (chi > 0) document.getElementById("gtPrice").value = Math.round(chi * unitSell).toLocaleString("vi-VN");
+        document.getElementById("gtProfitPreview").style.display = "none";
+      } else {
+        const h = (state.goldHoldings || []).find(g => g.id === document.getElementById("gtHoldingSelect").value);
+        if (h) {
+          document.getElementById("gtHoldingInfo").textContent =
+            `Đang có: ${h.chi} chỉ • Giá vốn BQ: ${fmt(h.chi > 0 ? h.cost / h.chi : 0)}/chỉ`;
+          const unitBuy = getGoldBuyPrice(h.type);
+          if (chi > 0) document.getElementById("gtPrice").value = Math.round(chi * unitBuy).toLocaleString("vi-VN");
+        }
+        updateSellGoldPreview();
+      }
+    }
+
+    function updateSellGoldPreview() {
+      const box = document.getElementById("gtProfitPreview");
+      if (goldTradeMode !== "sell") { box.style.display = "none"; return; }
+      const h = (state.goldHoldings || []).find(g => g.id === document.getElementById("gtHoldingSelect").value);
+      const chi = Math.max(0, Number(document.getElementById("gtChi").value) || 0);
+      const proceeds = evalMoneyExpr(document.getElementById("gtPrice").value);
+      if (!h || chi <= 0 || proceeds <= 0) { box.style.display = "none"; return; }
+
+      const ratio = Math.min(1, chi / Math.max(0.0001, Number(h.chi)));
+      const costPart = Math.round((Number(h.cost) || 0) * ratio);
+      const profit = proceeds - costPart;
+      box.style.display = "block";
+      box.innerHTML = `
+        Giá vốn phần bán: <strong>${fmt(costPart)}</strong><br/>
+        Lãi / lỗ thực nhận: <strong class="${profit >= 0 ? "c-green" : "c-red"}">${fmtSigned(profit)}</strong>
+      `;
+    }
+
+    function submitGoldTrade() {
+      const chi = Math.max(0, Number(document.getElementById("gtChi").value) || 0);
+      const totalVnd = evalMoneyExpr(document.getElementById("gtPrice").value);
+      const date = document.getElementById("gtDate").value || getTodayStr();
+      const walletId = document.getElementById("gtWallet").value;
+      const linkWallet = document.getElementById("gtLinkWalletCheck").checked;
+      const note = document.getElementById("gtNote").value.trim();
+      const wallet = state.accounts.find(a => a.id === walletId);
+
+      if (chi <= 0 || totalVnd <= 0) {
+        alert("Vui lòng nhập số chỉ vàng và số tiền lớn hơn 0!");
+        return;
+      }
+
+      captureUndoSnapshot();
+
+      if (goldTradeMode === "buy") {
+        const type = document.getElementById("gtGoldType").value;
+        // Cộng dồn vào khoản vàng cùng loại nếu đã có, hoặc tạo mới
+        let target = (state.goldHoldings || []).find(g => g.type === type);
+        if (target) {
+          target.chi = Number((Number(target.chi) + chi).toFixed(3));
+          target.cost = Math.round((Number(target.cost) || 0) + totalVnd);
+        } else {
+          state.goldHoldings.push({ id: "g_" + Date.now(), name: type, type, chi, cost: totalVnd });
+        }
+
+        if (linkWallet && wallet) {
+          wallet.balance = wallet.group === "debt" ? Number(wallet.balance) + totalVnd : Number(wallet.balance) - totalVnd;
+          state.transactions.unshift({
+            id: Date.now(),
+            date,
+            type: "transfer",
+            amount: totalVnd,
+            walletId: wallet.id,
+            walletName: `${wallet.name} → Vàng (${chi} chỉ)`,
+            category: "Mua vàng tích lũy",
+            note: note || `Mua ${chi} chỉ ${type}`
+          });
+          sortTransactions();
+        }
+        saveAndSync(false);
+        refreshAll();
+        closeGoldTradeModal();
+        showToast(`Đã mua +${chi} chỉ vàng (${totalVnd.toLocaleString("vi-VN")} đ)`, true);
+      } else {
+        const hId = document.getElementById("gtHoldingSelect").value;
+        const idx = (state.goldHoldings || []).findIndex(g => g.id === hId);
+        if (idx === -1) { alert("Không tìm thấy khoản vàng để bán!"); return; }
+        const h = state.goldHoldings[idx];
+        if (chi > Number(h.chi) + 0.0001) {
+          alert(`Bạn chỉ đang có ${h.chi} chỉ ở khoản này!`);
+          return;
+        }
+        const ratio = Math.min(1, chi / Math.max(0.0001, Number(h.chi)));
+        const costPart = Math.round((Number(h.cost) || 0) * ratio);
+        const profit = totalVnd - costPart;
+
+        h.chi = Number((Number(h.chi) - chi).toFixed(3));
+        h.cost = Math.max(0, Math.round((Number(h.cost) || 0) - costPart));
+        if (h.chi <= 0.0001) state.goldHoldings.splice(idx, 1);
+
+        if (linkWallet && wallet) {
+          wallet.balance = wallet.group === "debt" ? Math.max(0, Number(wallet.balance) - totalVnd) : Number(wallet.balance) + totalVnd;
+          state.transactions.unshift({
+            id: Date.now(),
+            date,
+            type: "transfer",
+            amount: totalVnd,
+            walletId: wallet.id,
+            walletName: `Bán vàng (${chi} chỉ) → ${wallet.name}`,
+            category: "Bán vàng",
+            note: `${note ? note + " • " : ""}Lãi/lỗ: ${profit >= 0 ? "+" : ""}${profit.toLocaleString("vi-VN")} đ`
+          });
+          sortTransactions();
+        }
+        saveAndSync(false);
+        refreshAll();
+        closeGoldTradeModal();
+        showToast(`Đã bán ${chi} chỉ vàng (+${totalVnd.toLocaleString("vi-VN")} đ)`, true);
+      }
+    }
+
+    function openGoldRateModal() {
+      const r = state.goldRates || EMPTY_FALLBACK.goldRates;
+      document.getElementById("grSjcBuy").value = Number(r.sjcBuy || 0).toLocaleString("vi-VN");
+      document.getElementById("grSjcSell").value = Number(r.sjcSell || 0).toLocaleString("vi-VN");
+      document.getElementById("grRingBuy").value = Number(r.ringBuy || 0).toLocaleString("vi-VN");
+      document.getElementById("grRingSell").value = Number(r.ringSell || 0).toLocaleString("vi-VN");
+      document.getElementById("grWorldBuy").value = Number(r.worldBuy || 0).toLocaleString("vi-VN");
+      document.getElementById("goldRateModal").classList.add("open");
+    }
+
+    function closeGoldRateModal() {
+      document.getElementById("goldRateModal").classList.remove("open");
+    }
+
+    function saveManualGoldRates() {
+      const d = new Date();
+      const stamp = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")} ${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
+      state.goldRates = {
+        sjcBuy: evalMoneyExpr(document.getElementById("grSjcBuy").value) || 13150000,
+        sjcSell: evalMoneyExpr(document.getElementById("grSjcSell").value) || 13550000,
+        ringBuy: evalMoneyExpr(document.getElementById("grRingBuy").value) || 13100000,
+        ringSell: evalMoneyExpr(document.getElementById("grRingSell").value) || 13500000,
+        worldBuy: evalMoneyExpr(document.getElementById("grWorldBuy").value) || 11700000,
+        updatedAt: stamp
+      };
+      saveAndSync(false, { updateGoldRates: true });
+      refreshAll();
+      closeGoldRateModal();
+      showToast("Đã cập nhật bảng giá vàng!");
+    }
+
+    // ==================== KHỚP SỐ DƯ THỰC TẾ (RECONCILE) ====================
+    function openReconcileModal(walletId) {
+      const acc = state.accounts.find(a => a.id === walletId);
+      if (!acc) return;
+      reconcilingWalletId = walletId;
+      document.getElementById("recWalletTitle").textContent = `⚖️ Khớp Số Dư: ${acc.name}`;
+      document.getElementById("recCurrentBal").textContent = fmt(acc.balance);
+      document.getElementById("recActualBal").value = Math.round(Number(acc.balance || 0)).toLocaleString("vi-VN");
+      document.getElementById("recLogTxCheck").checked = true;
+      previewReconcileDiff();
+      document.getElementById("reconcileModal").classList.add("open");
+      setTimeout(() => document.getElementById("recActualBal").select(), 120);
+    }
+
+    function closeReconcileModal() {
+      reconcilingWalletId = null;
+      document.getElementById("reconcileModal").classList.remove("open");
+    }
+
+    function previewReconcileDiff() {
+      const acc = state.accounts.find(a => a.id === reconcilingWalletId);
+      const box = document.getElementById("recDiffPreview");
+      if (!acc) return;
+      const actual = evalMoneyExpr(document.getElementById("recActualBal").value);
+      const diff = actual - Number(acc.balance || 0);
+      if (diff === 0) {
+        box.innerHTML = `<span class="c-green">Số dư khớp 100%, không có chênh lệch.</span>`;
+      } else if (diff < 0) {
+        const absD = Math.abs(diff);
+        box.innerHTML = `Hụt <strong class="c-red">${fmt(absD)}</strong> → Sẽ ghi 1 khoản ${acc.group === "debt" ? "giảm nợ" : "Chi"} <em>"Điều chỉnh lệch sổ"</em>.`;
+      } else {
+        box.innerHTML = `Dư <strong class="c-green">+${fmt(diff)}</strong> → Sẽ ghi 1 khoản ${acc.group === "debt" ? "tăng nợ" : "Thu"} <em>"Điều chỉnh lệch sổ"</em>.`;
+      }
+    }
+
+    function submitReconcile() {
+      const acc = state.accounts.find(a => a.id === reconcilingWalletId);
+      if (!acc) return;
+      const actual = evalMoneyExpr(document.getElementById("recActualBal").value);
+      const diff = actual - Number(acc.balance || 0);
+      const logTx = document.getElementById("recLogTxCheck").checked;
+      if (diff === 0) { closeReconcileModal(); return; }
+
+      captureUndoSnapshot();
+      acc.balance = actual;
+
+      if (logTx) {
+        const isExpense = acc.group === "debt" ? diff > 0 : diff < 0;
+        state.transactions.unshift({
+          id: Date.now(),
+          date: getTodayStr(),
+          type: isExpense ? "expense" : "income",
+          amount: Math.abs(diff),
+          walletId: acc.id,
+          walletName: acc.name,
+          category: "Điều chỉnh lệch sổ",
+          note: `Khớp số dư thực tế (${actual.toLocaleString("vi-VN")} đ)`
+        });
+        sortTransactions();
+      }
+
+      saveAndSync(false);
+      refreshAll();
+      closeReconcileModal();
+      showToast(`Đã khớp ví ${acc.name} (${diff >= 0 ? "+" : "-"}${Math.abs(diff).toLocaleString("vi-VN")} đ)`, true);
+    }
+
+    // ==================== QUỸ MỤC TIÊU / SỰ KIỆN (SINKING FUNDS) ====================
+    function addSinkingFund() {
+      const name = document.getElementById("fundName").value.trim();
+      const target = evalMoneyExpr(document.getElementById("fundTarget").value);
+      const deadline = document.getElementById("fundDeadline").value || "";
+      if (!name || target <= 0) {
+        alert("Vui lòng nhập tên quỹ và số tiền mục tiêu!");
+        return;
+      }
+      state.sinkingFunds.push({ id: "f_" + Date.now(), name, target, saved: 0, deadline });
+      document.getElementById("fundName").value = "";
+      document.getElementById("fundTarget").value = "";
+      document.getElementById("fundDeadline").value = "";
+      saveAndSync(false);
+      refreshAll();
+      showToast("Đã tạo quỹ mục tiêu: " + name);
+    }
+
+    function openFundActionModal(fundId, mode) {
+      const fund = (state.sinkingFunds || []).find(f => f.id === fundId);
+      if (!fund) return;
+      activeFundId = fundId;
+      populateSelects();
+      document.getElementById("faTitle").textContent = `🎯 ${fund.name}`;
+      document.getElementById("faAmount").value = "";
+      document.getElementById("faNote").value = "";
+      document.getElementById("faWallet").value = state.defaultQuickWalletId || (state.accounts[0]?.id || "");
+      setFundActionMode(mode);
+      document.getElementById("fundActionModal").classList.add("open");
+      setTimeout(() => document.getElementById("faAmount").focus(), 120);
+    }
+
+    function closeFundActionModal() {
+      activeFundId = null;
+      document.getElementById("fundActionModal").classList.remove("open");
+    }
+
+    function setFundActionMode(mode) {
+      fundActionMode = mode;
+      document.getElementById("faModeAdd").className = "seg-btn" + (mode === "add" ? " active-inc" : "");
+      document.getElementById("faModeSpend").className = "seg-btn" + (mode === "spend" ? " active-exp" : "");
+      document.getElementById("faWalletWrap").style.display = mode === "spend" ? "block" : "none";
+      document.getElementById("faDesc").textContent = mode === "add"
+        ? "Đánh dấu để dành thêm tiền cho quỹ này (tiền vẫn nằm trong tài khoản của bạn, không làm thay đổi Tổng tài sản)."
+        : "Thanh toán thực tế cho mục tiêu này: trừ tiền khỏi Quỹ, trừ tiền khỏi ví chọn bên dưới và không làm lệch Hạn mức chi/ngày.";
+      document.getElementById("faSubmitBtn").textContent = mode === "add" ? "Nạp vào quỹ" : "Xác nhận chi từ quỹ";
+    }
+
+    function submitFundAction() {
+      const fund = (state.sinkingFunds || []).find(f => f.id === activeFundId);
+      const amount = evalMoneyExpr(document.getElementById("faAmount").value);
+      const note = document.getElementById("faNote").value.trim();
+      if (!fund || amount <= 0) {
+        alert("Vui lòng nhập số tiền lớn hơn 0!");
+        return;
+      }
+
+      captureUndoSnapshot();
+      if (fundActionMode === "add") {
+        fund.saved = Math.round((Number(fund.saved) || 0) + amount);
+        saveAndSync(false);
+        refreshAll();
+        closeFundActionModal();
+        showToast(`Đã để dành +${amount.toLocaleString("vi-VN")} đ vào ${fund.name}`, true);
+      } else {
+        const wallet = state.accounts.find(a => a.id === document.getElementById("faWallet").value);
+        fund.saved = Math.max(0, Math.round((Number(fund.saved) || 0) - amount));
+        if (wallet) {
+          wallet.balance = wallet.group === "debt" ? Number(wallet.balance) + amount : Number(wallet.balance) - amount;
+          state.transactions.unshift({
+            id: Date.now(),
+            date: getTodayStr(),
+            type: "expense",
+            isFundSpend: true,
+            amount,
+            walletId: wallet.id,
+            walletName: wallet.name,
+            category: `Quỹ: ${fund.name}`,
+            note: note || `Chi từ quỹ ${fund.name}`
+          });
+          sortTransactions();
+        }
+        saveAndSync(false);
+        refreshAll();
+        closeFundActionModal();
+        showToast(`Đã chi ${amount.toLocaleString("vi-VN")} đ từ quỹ ${fund.name}`, true);
+      }
+    }
+
+    function deleteSinkingFund(id) {
+      if (!confirm("Xóa quỹ mục tiêu này? (Không ảnh hưởng số dư ví thật)")) return;
+      captureUndoSnapshot();
+      state.sinkingFunds = (state.sinkingFunds || []).filter(f => f.id !== id);
+      saveAndSync(false);
+      refreshAll();
+      showToast("Đã xóa quỹ mục tiêu", true);
     }
 
     // ==================== MODAL THÊM / SỬA GIAO DỊCH ====================
@@ -2288,7 +3148,6 @@
         document.getElementById("modalTxTitle").textContent = "✏️ Sửa Giao Dịch";
         document.getElementById("mSubmitBtn").textContent = "Cập nhật giao dịch";
         document.getElementById("mDeleteBtn").style.display = "inline-flex";
-
         setModalTxType(tx.type || "expense");
         document.getElementById("mTxAmount").value = Number(tx.amount || 0).toLocaleString("vi-VN");
         document.getElementById("mTxDate").value = tx.date || getTodayStr();
@@ -2300,7 +3159,6 @@
         document.getElementById("modalTxTitle").textContent = "⚡ Ghi Giao Dịch Nhanh";
         document.getElementById("mSubmitBtn").textContent = "Lưu giao dịch ngay";
         document.getElementById("mDeleteBtn").style.display = "none";
-
         setModalTxType("expense");
         document.getElementById("mTxAmount").value = "";
         document.getElementById("mTxDate").value = getTodayStr();
@@ -2336,18 +3194,18 @@
 
     function renderModalCatChips() {
       const box = document.getElementById("mCatChips");
-      if (!state.categories.includes(modalSelectedCat)) {
-        modalSelectedCat = state.categories[0] || "Ăn uống";
-      }
-      box.innerHTML = state.categories.map((c, idx) => `
-        <button type="button" class="cat-chip ${c === modalSelectedCat ? "selected" : ""}" onclick="selectModalCatByIdx(${idx})">
+      const allCats = state.categories.includes(modalSelectedCat)
+        ? state.categories
+        : [modalSelectedCat, ...state.categories];
+      box.innerHTML = allCats.map(c => `
+        <button type="button" class="cat-chip ${c === modalSelectedCat ? "selected" : ""}" onclick="selectModalCat('${encodeURIComponent(c)}')">
           ${getCategoryIcon(c, modalTxType)} ${esc(c)}
         </button>
       `).join("");
     }
 
-    function selectModalCatByIdx(idx) {
-      modalSelectedCat = state.categories[idx] || "Ăn uống";
+    function selectModalCat(enc) {
+      modalSelectedCat = decodeURIComponent(enc);
       renderModalCatChips();
     }
 
@@ -2355,23 +3213,14 @@
       const mult = reverse ? -1 : 1;
       const src = state.accounts.find(a => a.id === tx.walletId);
       const amt = Number(tx.amount) || 0;
-
       if (tx.type === "expense" && src) {
-        src.balance = src.group === "debt"
-          ? Number(src.balance) + amt * mult
-          : Number(src.balance) - amt * mult;
+        src.balance = src.group === "debt" ? Number(src.balance) + amt * mult : Number(src.balance) - amt * mult;
       } else if (tx.type === "income" && src) {
-        src.balance = src.group === "debt"
-          ? Math.max(0, Number(src.balance) - amt * mult)
-          : Number(src.balance) + amt * mult;
+        src.balance = src.group === "debt" ? Math.max(0, Number(src.balance) - amt * mult) : Number(src.balance) + amt * mult;
       } else if (tx.type === "transfer") {
         const dst = state.accounts.find(a => a.id === tx.toWalletId);
         if (src) src.balance = Number(src.balance) - amt * mult;
-        if (dst) {
-          dst.balance = dst.group === "debt"
-            ? Number(dst.balance) - amt * mult
-            : Number(dst.balance) + amt * mult;
-        }
+        if (dst) dst.balance = dst.group === "debt" ? Number(dst.balance) - amt * mult : Number(dst.balance) + amt * mult;
       }
     }
 
@@ -2382,11 +3231,7 @@
       const toWalletId = document.getElementById("mTxToWallet").value;
       const note = document.getElementById("mTxNote").value.trim();
 
-      if (amount <= 0) {
-        alert("Vui lòng nhập số tiền lớn hơn 0!");
-        return;
-      }
-
+      if (amount <= 0) { alert("Vui lòng nhập số tiền lớn hơn 0!"); return; }
       const srcWallet = state.accounts.find(a => a.id === walletId);
       if (!srcWallet) return;
 
@@ -2400,15 +3245,16 @@
       }
 
       captureUndoSnapshot();
-
       if (editingTxId !== null) {
         const idx = state.transactions.findIndex(t => t.id === editingTxId);
         if (idx !== -1) {
-          applyTxEffect(state.transactions[idx], true); // Hoàn tác giao dịch cũ
+          const oldTx = state.transactions[idx];
+          applyTxEffect(oldTx, true);
           const updated = {
             id: editingTxId,
             date,
             type: modalTxType,
+            isFundSpend: oldTx.isFundSpend,
             amount,
             walletId: srcWallet.id,
             toWalletId: dstWallet ? dstWallet.id : undefined,
@@ -2480,14 +3326,13 @@
     }
 
     function renderPresetsEditor() {
-      const box = document.getElementById("presetsEditorList");
-      box.innerHTML = (state.quickPresets || []).map((p, idx) => `
+      document.getElementById("presetsEditorList").innerHTML = (state.quickPresets || []).map((p, idx) => `
         <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-input); padding:8px 10px; border-radius:9px; border:1px solid var(--border); font-size:0.82rem;">
           <div>
             <strong>${esc(p.label)}</strong> • <span class="c-amber">${p.amount.toLocaleString("vi-VN")} đ</span>
             <span style="color:var(--text-muted); font-size:0.74rem;">(${esc(p.category)})</span>
           </div>
-          <button class="icon-del" onclick="deleteQuickPreset(${idx})">✕</button>
+          <button class="icon-btn icon-del" onclick="deleteQuickPreset(${idx})">✕</button>
         </div>
       `).join("");
     }
@@ -2514,8 +3359,7 @@
     }
 
     function renderQuickChips() {
-      const box = document.getElementById("quickChipsContainer");
-      box.innerHTML = (state.quickPresets || []).map((p, idx) => `
+      document.getElementById("quickChipsContainer").innerHTML = (state.quickPresets || []).map((p, idx) => `
         <button class="quick-chip" onclick="triggerQuickExpense(${idx})">
           ${esc(p.label)} • ${Math.round(p.amount / 1000)}k
         </button>
@@ -2595,7 +3439,6 @@
         return;
       }
 
-      // Gom nhóm theo ngày
       const groups = {};
       list.forEach(t => {
         const d = t.date || "Khác";
@@ -2604,7 +3447,6 @@
       });
 
       const sortedDates = Object.keys(groups).sort((a, b) => b.localeCompare(a));
-
       box.innerHTML = sortedDates.map(dateKey => {
         const dayTxs = groups[dateKey];
         const dayOut = dayTxs.filter(t => t.type === "expense").reduce((s, t) => s + Number(t.amount || 0), 0);
@@ -2618,7 +3460,6 @@
           const numColor = t.type === "income" ? "c-green" : t.type === "expense" ? "c-red" : "c-blue";
           const sign = t.type === "income" ? "+" : t.type === "expense" ? "-" : "";
           const metaText = t.note ? `${t.walletName} • ${t.note}` : t.walletName;
-
           return `
             <div class="tx-card" onclick="openQuickTxModal(${t.id})">
               <div class="tx-left">
@@ -2670,7 +3511,6 @@
         const cashVal = (Number(g.chi) || 0) * unitPrice;
         const profit = cashVal - (Number(g.cost) || 0);
         const pColor = profit >= 0 ? "c-green" : "c-red";
-
         return `
           <tr>
             <td><input type="text" class="inline-edit" value="${esc(g.name)}" oninput="updateGoldLive('${g.id}', 'name', this.value)" /></td>
@@ -2686,7 +3526,7 @@
             <td class="num c-amber" id="gcash_${g.id}" style="font-weight:700;">${fmt(cashVal)}</td>
             <td class="num"><input type="number" class="inline-edit sensitive-input" step="100000" value="${g.cost}" style="width:110px; text-align:right;" oninput="updateGoldLive('${g.id}', 'cost', this.value)" /></td>
             <td class="num ${pColor}" id="gprof_${g.id}" style="font-weight:600;">${fmtSigned(profit)}</td>
-            <td><button class="icon-del" onclick="deleteGold('${g.id}')">✕</button></td>
+            <td><button class="icon-btn icon-del" onclick="deleteGold('${g.id}')">✕</button></td>
           </tr>
         `;
       }).join("");
@@ -2696,7 +3536,6 @@
       const g = (state.goldHoldings || []).find(item => item.id === id);
       if (!g) return;
       g[field] = (field === "chi" || field === "cost") ? Math.max(0, Number(val) || 0) : val;
-
       const unitPrice = getGoldBuyPrice(g.type);
       const cashVal = (Number(g.chi) || 0) * unitPrice;
       const profit = cashVal - (Number(g.cost) || 0);
@@ -2707,7 +3546,6 @@
         profEl.textContent = fmtSigned(profit);
         profEl.className = "num " + (profit >= 0 ? "c-green" : "c-red");
       }
-
       updateKPIsOnly();
       saveAndSync(true);
     }
@@ -2725,11 +3563,7 @@
       const type = document.getElementById("goldType").value;
       const chi = Math.max(0, Number(document.getElementById("goldChi").value) || 0);
       const cost = evalMoneyExpr(document.getElementById("goldCost").value);
-      if (chi <= 0) {
-        alert("Vui lòng nhập số chỉ vàng lớn hơn 0!");
-        return;
-      }
-      if (!state.goldHoldings) state.goldHoldings = [];
+      if (chi <= 0) { alert("Vui lòng nhập số chỉ vàng lớn hơn 0!"); return; }
       state.goldHoldings.push({ id: "g_" + Date.now(), name, type, chi, cost });
       document.getElementById("goldName").value = "";
       document.getElementById("goldChi").value = "";
@@ -2759,7 +3593,7 @@
       saveAndSync(true);
     }
 
-    function renderAssetsTab(liquidSum, investSum, debtSum) {
+    function renderAssetsTab() {
       const renderGroup = (group, tbodyId) => {
         const items = state.accounts.filter(a => a.group === group);
         const tbody = document.getElementById(tbodyId);
@@ -2770,8 +3604,11 @@
         tbody.innerHTML = items.map(acc => `
           <tr>
             <td><input type="text" class="inline-edit" value="${esc(acc.name)}" oninput="updateAccountLive('${acc.id}', 'name', this.value)" /></td>
-            <td class="num"><input type="number" class="inline-edit sensitive-input" step="100000" value="${acc.balance}" style="text-align:right; width:130px;" oninput="updateAccountLive('${acc.id}', 'balance', this.value)" /></td>
-            <td><button class="icon-del" onclick="deleteAccount('${acc.id}')">✕</button></td>
+            <td class="num"><input type="number" class="inline-edit sensitive-input" step="100000" value="${acc.balance}" style="text-align:right; width:125px;" oninput="updateAccountLive('${acc.id}', 'balance', this.value)" /></td>
+            <td style="text-align:right; white-space:nowrap;">
+              <button class="icon-btn" onclick="openReconcileModal('${acc.id}')" title="Khớp số dư thực tế">⚖️</button>
+              <button class="icon-btn icon-del" onclick="deleteAccount('${acc.id}')" title="Xóa ví">✕</button>
+            </td>
           </tr>
         `).join("");
       };
@@ -2786,7 +3623,6 @@
       const group = document.getElementById("accGroup").value;
       const balance = evalMoneyExpr(document.getElementById("accBalance").value);
       if (!name) return;
-
       state.accounts.push({ id: "w_" + Date.now(), name, group, balance });
       document.getElementById("accName").value = "";
       document.getElementById("accBalance").value = "";
@@ -2826,10 +3662,13 @@
         quickSel.value = state.defaultQuickWalletId;
       }
 
-      const mWallet = document.getElementById("mTxWallet");
-      const prevW = mWallet.value;
-      mWallet.innerHTML = walletOptions;
-      if (prevW && state.accounts.some(a => a.id === prevW)) mWallet.value = prevW;
+      ["mTxWallet", "gtWallet", "faWallet"].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const prev = el.value;
+        el.innerHTML = walletOptions;
+        if (prev && state.accounts.some(a => a.id === prev)) el.value = prev;
+      });
 
       document.getElementById("mTxToWallet").innerHTML = toWalletOptions;
 
@@ -2837,7 +3676,7 @@
       if (!filterMonth.value) filterMonth.value = getCurrentMonthStr();
     }
 
-    // ==================== HŨ NGÂN SÁCH (BẤM XỔ CHI TIẾT) & VAY NỢ ====================
+    // ==================== TAB 4: HŨ NGÂN SÁCH, QUỸ MỤC TIÊU & VAY ====================
     function toggleJarDrill(encodedCat) {
       const cat = decodeURIComponent(encodedCat);
       expandedJarCat = expandedJarCat === cat ? null : cat;
@@ -2847,12 +3686,50 @@
     }
 
     function renderBudgetsTab(monthTxs) {
+      // Quỹ mục tiêu (Sinking Funds)
+      const fBox = document.getElementById("sinkingFundsContainer");
+      const funds = state.sinkingFunds || [];
+      if (funds.length === 0) {
+        fBox.innerHTML = `<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:14px; font-size:0.8rem;">Chưa có quỹ mục tiêu nào. Hãy tạo quỹ riêng cho Quà Tết, Dự phòng chuyển việc, Mua đồ lớn...</div>`;
+      } else {
+        fBox.innerHTML = funds.map(f => {
+          const target = Math.max(1, Number(f.target) || 1);
+          const saved = Number(f.saved) || 0;
+          const pct = Math.min(100, Math.round((saved / target) * 100));
+          const remain = Math.max(0, target - saved);
+          return `
+            <div class="fund-card">
+              <div class="fund-head">
+                <div>
+                  <strong style="font-size:0.9rem;">🎯 ${esc(f.name)}</strong>
+                  <div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">
+                    ${f.deadline ? `Hạn: ${f.deadline}` : "Không đặt hạn"} • ${remain === 0 ? `<span class="c-green">Đã đạt mục tiêu!</span>` : `Còn thiếu: ${fmt(remain)}`}
+                  </div>
+                </div>
+                <button class="icon-btn icon-del" onclick="deleteSinkingFund('${f.id}')">✕</button>
+              </div>
+              <div class="bar-meta" style="font-size:0.78rem;">
+                <strong style="color:#c4b5fd">${fmt(saved)}</strong>
+                <span style="color:var(--text-muted);">/ ${fmt(target)} (${pct}%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:${pct}%; background:${pct >= 100 ? "var(--green)" : "var(--purple)"};"></div>
+              </div>
+              <div class="fund-actions">
+                <button class="btn btn-primary" style="flex:1; padding:6px 8px; font-size:0.76rem;" onclick="openFundActionModal('${f.id}', 'add')">+ Nạp quỹ</button>
+                <button class="btn btn-blue" style="flex:1; padding:6px 8px; font-size:0.76rem;" onclick="openFundActionModal('${f.id}', 'spend')">💸 Chi quỹ</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Hũ ngân sách tháng
       const container = document.getElementById("budgetJarsContainer");
       const expenseCats = state.categories.filter(c => !c.toLowerCase().includes("lương"));
-
       container.innerHTML = expenseCats.map(cat => {
         const limit = Number(state.budgets[cat] || 0);
-        const catTxs = monthTxs.filter(t => t.type === "expense" && t.category === cat);
+        const catTxs = monthTxs.filter(t => t.type === "expense" && !t.isFundSpend && t.category === cat);
         const spent = catTxs.reduce((s, t) => s + Number(t.amount || 0), 0);
         const pct = limit > 0 ? Math.round((spent / limit) * 100) : 0;
         const barColor = pct > 100 ? "var(--red)" : pct >= 80 ? "var(--amber)" : "var(--green)";
@@ -2861,16 +3738,14 @@
 
         let drillHtml = "";
         if (isOpen) {
-          if (catTxs.length === 0) {
-            drillHtml = `<div class="jar-drill"><div style="font-size:0.76rem; color:var(--text-muted); padding:2px 4px;">Tháng này chưa có khoản chi nào trong mục này.</div></div>`;
-          } else {
-            drillHtml = `<div class="jar-drill">${catTxs.map(t => `
-              <div class="jar-drill-row" style="cursor:pointer;" onclick="openQuickTxModal(${t.id})">
-                <span>${t.date.slice(5)} • ${esc(t.note || t.walletName)}</span>
-                <strong class="c-red">-${fmt(t.amount)}</strong>
-              </div>
-            `).join("")}</div>`;
-          }
+          drillHtml = catTxs.length === 0
+            ? `<div class="jar-drill"><div style="font-size:0.76rem; color:var(--text-muted); padding:2px 4px;">Tháng này chưa có khoản chi nào trong mục này.</div></div>`
+            : `<div class="jar-drill">${catTxs.map(t => `
+                <div class="jar-drill-row" onclick="openQuickTxModal(${t.id})">
+                  <span>${t.date.slice(5)} • ${esc(t.note || t.walletName)}</span>
+                  <strong class="c-red">-${fmt(t.amount)}</strong>
+                </div>
+              `).join("")}</div>`;
         }
 
         return `
@@ -2903,7 +3778,7 @@
             <td class="num">${fmt(r.amount)}</td>
             <td style="text-align:right;">
               <button class="btn btn-primary" style="padding:4px 8px; font-size:0.74rem;" onclick="payRecurring(${r.id})">Ghi chi</button>
-              <button class="icon-del" onclick="deleteRecurring(${r.id})">✕</button>
+              <button class="icon-btn icon-del" onclick="deleteRecurring(${r.id})">✕</button>
             </td>
           </tr>
         `).join("");
@@ -2918,7 +3793,7 @@
             <td class="num">${fmt(l.amount)}</td>
             <td style="text-align:right;">
               <button class="btn" style="padding:4px 8px; font-size:0.74rem;" onclick="settleLoan(${l.id})">Tất toán</button>
-              <button class="icon-del" onclick="deleteLoan(${l.id})">✕</button>
+              <button class="icon-btn icon-del" onclick="deleteLoan(${l.id})">✕</button>
             </td>
           </tr>
         `).join("");
@@ -3051,6 +3926,7 @@
           if (data && Array.isArray(data.accounts)) {
             captureUndoSnapshot();
             state = data;
+            ensureStateShape();
             hasCloudSynced = true;
             saveAndSync(false);
             refreshAll();
